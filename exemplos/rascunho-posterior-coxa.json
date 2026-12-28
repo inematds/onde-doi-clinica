@@ -1,0 +1,204 @@
+{
+ "id": "posterior-coxa-sentado",
+ "nome": "Alongar atrás da coxa, sentado",
+ "regiao": "joelho",
+ "passos": [
+  "Sente-se ereto e venha para a beira da cadeira.",
+  "Estique uma perna à frente e apoie as mãos no joelho da outra.",
+  "Incline-se devagar para a frente, com as costas retas, até sentir alongar atrás da coxa.",
+  "Segure, volte e troque de perna."
+ ],
+ "dose": "20 a 30 segundos, 3 vezes com cada perna, 2 vezes ao dia",
+ "evite": "Não curve as costas ao se inclinar.",
+ "fonte": {
+  "nome": "NHS Royal Wolverhampton, Active knee hamstring stretch while sitting",
+  "url": "https://royalwolverhampton.nhs.uk/wp-content/uploads/2025/11/Active_knee_hamstring_stretch_while_sitting.pdf"
+ },
+ "vista": "lado",
+ "foco": "quadril",
+ "poses": [
+  {
+   "q": [
+    150,
+    194
+   ],
+   "t": 90,
+   "cab": [
+    4,
+    -32
+   ],
+   "m1": [
+    192,
+    182
+   ],
+   "m2": [
+    192,
+    182
+   ],
+   "p1": [
+    210,
+    256
+   ],
+   "p2": [
+    214,
+    256
+   ],
+   "j1": -1,
+   "j2": -1,
+   "e1": 1,
+   "e2": 1
+  },
+  {
+   "q": [
+    150,
+    194
+   ],
+   "t": 90,
+   "cab": [
+    4,
+    -32
+   ],
+   "m1": [
+    192,
+    182
+   ],
+   "m2": [
+    192,
+    182
+   ],
+   "p1": [
+    264,
+    254
+   ],
+   "p2": [
+    214,
+    256
+   ],
+   "j1": -1,
+   "j2": -1,
+   "e1": 1,
+   "e2": 1
+  },
+  {
+   "q": [
+    150,
+    194
+   ],
+   "t": 65,
+   "cab": [
+    16,
+    -28
+   ],
+   "m1": [
+    212,
+    184
+   ],
+   "m2": [
+    212,
+    184
+   ],
+   "p1": [
+    264,
+    254
+   ],
+   "p2": [
+    214,
+    256
+   ],
+   "j1": -1,
+   "j2": -1,
+   "e1": 1,
+   "e2": 1
+  }
+ ],
+ "cena": [
+  [
+   "linha",
+   20,
+   262,
+   380,
+   262
+  ],
+  [
+   "linha",
+   88,
+   206,
+   168,
+   206
+  ],
+  [
+   "linha",
+   88,
+   206,
+   88,
+   112
+  ],
+  [
+   "linha",
+   92,
+   206,
+   92,
+   262
+  ],
+  [
+   "linha",
+   162,
+   206,
+   162,
+   262
+  ]
+ ],
+ "segurar": 20,
+ "erro": {
+  "texto": "Curvar as costas em vez de inclinar o tronco reto.",
+  "muda": [
+   {},
+   {},
+   {
+    "c": -18,
+    "cab": [
+     24,
+     -18
+    ]
+   }
+  ],
+  "rotulos": [
+   [
+    200,
+    290,
+    "as costas curvaram"
+   ]
+  ]
+ },
+ "dentro": {
+  "tipo": "alonga",
+  "titulo": "A parte de trás da coxa estica",
+  "texto": "Os músculos de trás da coxa da perna esticada ficam mais compridos enquanto você se inclina e segura.",
+  "base": "O NHS Royal Wolverhampton manda inclinar para a frente, com as costas retas, até sentir alongar a parte de trás da coxa.",
+  "musculos": [
+   {
+    "pontos": [
+     [
+      "anca1",
+      "joelho1",
+      0.05
+     ],
+     [
+      "anca1",
+      "joelho1",
+      0.5
+     ],
+     [
+      "anca1",
+      "joelho1",
+      0.95
+     ]
+    ],
+    "lado": 8,
+    "larg": 11
+   }
+  ]
+ },
+ "feito_por": "Claude Code",
+ "status": "rascunho"
+}
