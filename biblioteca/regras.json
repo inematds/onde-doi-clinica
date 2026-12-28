@@ -194,7 +194,8 @@
   "nem",
   "nenhum",
   "nenhuma",
-  "jamais"
+  "jamais",
+  "nada"
  ],
  "firmes": [
   "sim",
@@ -574,6 +575,345 @@
   {
    "t": "nao melhora ha",
    "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao aguento mais viver",
+   "nivel": "vida",
+   "firme": true
+  },
+  {
+   "t": "penso em sumir",
+   "nivel": "vida",
+   "firme": true
+  },
+  {
+   "t": "quero sumir",
+   "nivel": "vida",
+   "firme": true
+  },
+  {
+   "t": "acabar com tudo",
+   "nivel": "vida",
+   "firme": true
+  },
+  {
+   "t": "me machucar de proposito",
+   "nivel": "vida",
+   "firme": true
+  },
+  {
+   "t": "nao seguro",
+   "nivel": "urgente",
+   "firme": true
+  },
+  {
+   "t": "nao estou segurando",
+   "nivel": "urgente",
+   "firme": true
+  },
+  {
+   "t": "nao consigo urinar",
+   "nivel": "urgente",
+   "firme": true
+  },
+  {
+   "t": "nao consigo fazer xixi",
+   "nivel": "urgente",
+   "firme": true
+  },
+  {
+   "t": "nao consigo segurar o xixi",
+   "nivel": "urgente",
+   "firme": true
+  },
+  {
+   "t": "nao consigo segurar a urina",
+   "nivel": "urgente",
+   "firme": true
+  },
+  {
+   "t": "perdi o controle",
+   "nivel": "urgente",
+   "firme": true
+  },
+  {
+   "t": "sem controle",
+   "nivel": "urgente",
+   "firme": true
+  },
+  {
+   "t": "meio das pernas",
+   "nivel": "urgente",
+   "firme": true
+  },
+  {
+   "t": "suando frio",
+   "nivel": "urgente"
+  },
+  {
+   "t": "suor frio",
+   "nivel": "urgente"
+  },
+  {
+   "t": "palpitac",
+   "nivel": "urgente"
+  },
+  {
+   "t": "batimento",
+   "nivel": "urgente"
+  },
+  {
+   "t": "tromb",
+   "nivel": "urgente"
+  },
+  {
+   "t": "visao dupla",
+   "nivel": "urgente"
+  },
+  {
+   "t": "visao embac",
+   "nivel": "urgente"
+  },
+  {
+   "t": "sensibilidade na virilha",
+   "nivel": "urgente"
+  },
+  {
+   "t": "para o queixo",
+   "nivel": "urgente"
+  },
+  {
+   "t": "pro queixo",
+   "nivel": "urgente"
+  },
+  {
+   "t": "no queixo",
+   "nivel": "urgente"
+  },
+  {
+   "t": "convuls",
+   "nivel": "urgente"
+  },
+  {
+   "t": "sem sensibilidade",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "perdi a sensibilidade",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "perda de sensibilidade",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao to sentindo",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao estou sentindo",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao sinto mais",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao sinto direito",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao consigo dobrar",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao consigo esticar",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao consigo virar",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao consigo dormir",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "perna fraca",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "pernas fracas",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "pernas estao fracas",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "perna esta fraca",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "perna ta fraca",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "braco fraco",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "mao fraca",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "pe caido",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "pancada",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "me machuquei",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "estralo",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "estralou",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "estalou",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "torci",
+   "nivel": "avaliar",
+   "inteiro": true
+  },
+  {
+   "t": "torcao",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "panturrilha quente",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "panturrilha dura",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "quente e inchad",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "vomit",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "tontura",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "dor de cabeca",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "corticoide",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "osteoporose",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "anestesiad",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "dor horrivel",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "dor terrivel",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "me acorda",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "acordo de madrugada",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "acordo com dor",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "acordo a noite",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "pus",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "ferida",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "reumat",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "protese",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "anticoagulante",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "pop",
+   "nivel": "avaliar",
+   "inteiro": true
+  },
+  {
+   "t": "sem ar",
+   "nivel": "urgente",
+   "firme": true
+  },
+  {
+   "t": "me falta ar",
+   "nivel": "urgente",
+   "firme": true
+  },
+  {
+   "t": "falta o ar",
+   "nivel": "urgente",
+   "firme": true
+  },
+  {
+   "t": "nao consigo falar",
+   "nivel": "urgente",
    "firme": true
   }
  ],

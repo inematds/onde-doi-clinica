@@ -76,7 +76,7 @@ Testado em Linux, com Python 3.12 e Node 24, em 27/12/2026.
 
 ```bash
 git clone https://github.com/inematds/onde-doi-clinica && cd onde-doi-clinica
-python3 -m unittest discover -s tests   # 47 testes
+python3 -m unittest discover -s tests   # 52 testes
 ./clinica senha                         # cria a senha do painel (10 letras ou mais)
 ./clinica exemplo                       # opcional: pessoas fictícias no painel
 ./clinica abrir                         # site em http://localhost:8090/ e painel em /painel
@@ -109,6 +109,8 @@ Não abra a porta 8090 direto para a internet.
 
 **Ligar um canal:** copie `.env.exemplo` para `.env`, preencha as linhas do canal e reinicie. O e-mail precisa de uma tarefa
 agendada que rode `./clinica email`; Telegram e WhatsApp chegam por webhook. Os três foram testados **só com simulação local**.
+No e-mail, `EMAIL_AUTENTICADOR` é obrigatório: mensagem sem o `dmarc=pass` do seu provedor é ignorada, porque remetente é fácil de
+falsificar. No e-mail e no Telegram vão a foto e o GIF; no WhatsApp, a foto com os passos.
 
 **Testes:** triagem em toda região e em qualquer etapa, rascunho barrado em todos os canais, histórico que não abre só com o
 contato, senha do painel, e-mail com foto e GIF, Telegram e WhatsApp simulados, e a demo lendo a frase igual ao servidor.
@@ -131,6 +133,7 @@ Para quem mexe no código: mudou pose → `node desenho/gerar.js` e `node desenh
 ## Limites
 
 - Nenhum fisioterapeuta revisou a biblioteca, e nenhum paciente real usou o sistema até agora.
+- Liberar um alerta faz a conversa refazer a triagem; o que o fisioterapeuta manda pelo painel vai na hora.
 - A triagem procura palavras conhecidas. Uma frase escrita de outro jeito pode passar; por isso a lista de sinais é sempre mostrada.
 - O e-mail e o telefone não são confirmados ([fase 2](ROADMAP.md)). Quem digita o contato de outra pessoa não vê a conversa dela.
 - O alerta aparece no painel; ninguém recebe aviso no celular.

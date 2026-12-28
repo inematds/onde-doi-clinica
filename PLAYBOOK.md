@@ -292,7 +292,7 @@ com servidor falso. Não invente indicação clínica, não use dado real, não 
 testes passando antes de cada peça nova.
 ```
 
-Confira: `python3 -m unittest discover -s tests` no kit completo → `Ran 47 tests` e `OK`
+Confira: `python3 -m unittest discover -s tests` no kit completo → `Ran 52 tests` e `OK`
 
 ## 5. Agendamento e acompanhamento
 

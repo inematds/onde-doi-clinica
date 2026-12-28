@@ -52,7 +52,7 @@ def publico(db, metodo, rota, b, h):
             ids |= set(l)
             ms.append({'quando': m['quando'], 'autor': m['autor'], 'texto': m['texto'], 'exercicios': l})
         doses = {r['exercicio']: r['dose'] for r in db.execute('SELECT * FROM plano WHERE pessoa_id=?', (p['id'],))}
-        exs = {i: biblioteca.cartao(e, doses.get(i)) for i in ids if (e := biblioteca.achar(i)) and biblioteca.entregavel(db, e)}
+        exs = {i: biblioteca.cartao(e, doses.get(i)) for i in ids if p['situacao'] != 'pausada' and (e := biblioteca.achar(i)) and biblioteca.entregavel(db, e)}
         return {'mensagens': ms, 'exercicios': exs, 'pausada': p['situacao'] == 'pausada'}
     if metodo == 'POST' and rota == '/api/mensagem':
         h.freio('mensagem')

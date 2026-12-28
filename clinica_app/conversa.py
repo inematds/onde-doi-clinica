@@ -74,6 +74,9 @@ def _exercicios(db, p, regiao, abertura):
     if not lista:
         para_fila(db, p['id'], 'sem exercício aprovado para esta região')
         return 'Ainda não tenho exemplo aprovado para essa região. Passei para o fisioterapeuta, que responde por aqui.', []
+    if regiao not in p['triagem_ok'].split(','):
+        muda(db, p['id'], etapa='triagem')
+        return pergunta_triagem(regiao), []
     ids = enviar(db, p['id'], lista, 'sistema')
     muda(db, p['id'], etapa='acompanha')
     nomes = ' e '.join(e['nome'] for e in lista)
@@ -210,6 +213,11 @@ def _acompanhar(db, p, texto, lido, limpo):
     if fez is not None:
         db.execute('INSERT INTO registros(pessoa_id,quando,dor,fez,regiao) VALUES (?,?,?,?,?)', (pid, base.agora(), None, int(fez), p['regiao']))
         return ('Boa! ' if fez else 'Tudo bem, anotei. ') + 'E a dor agora, de 0 a 10?', []
+    if any(w in limpo for w in (' dor ', ' nota ')) and any(c.isdigit() for c in limpo):
+        return 'Não quero anotar errado. Me diga um número só: de 0 a 10, quanto dói agora?', []
+    if any(w in limpo for w in (' piorou ', ' pior ', ' doendo mais ', ' doi mais ', ' aumentou ')):
+        para_fila(db, pid, 'disse que piorou')
+        return 'Então pare os movimentos por enquanto. Avisei o fisioterapeuta no painel. De 0 a 10, quanto dói agora?', []
     if any(w in limpo for w in (' outro ', ' outros ', ' mais exercicio', ' de novo ', ' exercicio', ' movimento', ' alongamento')):
         return _exercicios(db, p, p['regiao'], 'Aqui vai.')
     if lido['regioes']:

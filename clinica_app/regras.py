@@ -89,39 +89,48 @@ def perguntas(regiao):
             + [(t, 'urgente' if i in r['urgente'] else 'avaliar') for i, t in enumerate(r['alerta'])])
 
 
+NAO = set('nao n nenhum nenhuma nada negativo tenho desses destes deles disso dessas destas sinto sinal sinais nem um dos da lista obrigado obrigada gracas a deus claro que felizmente senti tive'.split())
+
+
 def sim_ou_nao(texto):
-    """True, False ou None (não deu para saber: pergunta de novo)."""
+    """True, False ou None (pergunta de novo). O "não" que libera exercício só vale limpo: qualquer palavra a mais ("não, estou sem ar") volta como dúvida."""
     w = limpa(texto).split()
     if not w:
         return None
     if set(w) & {'so', 'mas', 'talvez', 'acho', 'vezes', 'pouco', 'menos', 'exceto', 'sei'}:
         return None
-    if w[0] in ('nao', 'n', 'nenhum', 'nenhuma', 'nada', 'negativo'):
-        return None if 'sim' in w or len(w) > 8 else False
+    if set(w) <= NAO and set(w) & {'nao', 'n', 'nenhum', 'nenhuma', 'nada', 'negativo'}:
+        return False
+    if 'nao' in w:
+        return None
     if w[0] in ('sim', 's', 'tenho', 'positivo', 'sinto') or 'sim' in w:
         return True
     return None
 
 
 def nota_dor(texto, esperando=False):
-    """Nota de 0 a 10. Fora da pergunta da nota, só vale com "dor", "nota" ou "/10" por perto."""
+    """Nota de 0 a 10, a de AGORA. Fora da pergunta da nota, só vale com "dor", "nota" ou "/10" por perto.
+    Duas notas na mesma frase: vale a que vem depois de "para" ou "agora"; sem isso, None (pergunta de novo)."""
     t = sem_acento(texto)
-    m = re.search(r'\b(10|\d)\s*(?:/|de|em)\s*10\b', t)
-    if m:
+    t = re.sub(r'\b(10|\d)\s*(?:/|de|em)\s*10\b', r'nota \1', t)
+    t = re.sub(r'\b\d+\s*(dias?|semanas?|mes(es)?|anos?|vezes|x|horas?|h|min(utos)?|series?|segundos?|repeticoes|exercicios?|movimentos?)\b(\s+de\s+\d+)?', ' ', t)
+    m = re.search(r'(?:\b(?:para|pra)\b|\bagora\b|\bhoje\b)[^\d\n]{0,18}(?<![\d,.])(10|\d)(?![\d]|[,.]\d)', t)
+    perto = re.search(r'\b(dor|nota|doi|doendo)\b', t)
+    if m and (esperando or perto):
         return int(m[1])
-    t = re.sub(r'\b\d+\s*(dias?|semanas?|mes(es)?|anos?|vezes|x|horas?|h|min(utos)?|series?|segundos?|repeticoes)\b', ' ', t)
-    m = re.search(r'\b(?:dor|nota|esta|ta|em|foi)\b[^\d\n]{0,18}?(?<![\d,.])(10|\d)(?![\d,.]*\d)\b', t)
-    if m and (esperando or re.search(r'\b(dor|nota)\b', t)):
-        return int(m[1])
+    if re.search(r'\b(sem|nenhuma|zero) dor\b', t):
+        return 0
+    if not esperando and not perto:
+        return None
+    m = re.search(r'\b(?:dor|nota)\b(.*)', t, re.S)
+    for trecho in ([m[1]] if m else []) + ([t] if esperando else []):
+        n = [int(x) for x in re.findall(r'(?<![\d,.-])(10|\d)(?!\d|[,.]\d)', trecho)]
+        if n:
+            return n[0] if len(set(n)) == 1 else None
     if not esperando:
         return None
-    m = re.search(r'(?<![\d,.-])(10|\d)(?![\d]|[,.]\d)', t)
-    if m:
-        return int(m[1])
-    for w in limpa(t).split():
-        if w in NUMEROS and w not in ('um',) or w == 'um' and len(t.split()) == 1:
-            return NUMEROS[w]
-    return None
+    p = [w for w in limpa(t).split() if w in NUMEROS and (w != 'um' or len(t.split()) == 1)]
+    return NUMEROS[p[0]] if len(set(p)) == 1 else None
 
 
 def fez(texto):

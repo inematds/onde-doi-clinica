@@ -292,7 +292,7 @@ with a fake server. Do not make up clinical indications, do not use real data, d
 tests passing before each new part.
 ```
 
-Check: `python3 -m unittest discover -s tests` in the full kit → `Ran 47 tests` and `OK`
+Check: `python3 -m unittest discover -s tests` in the full kit → `Ran 52 tests` and `OK`
 
 ## 5. Scheduling and monitoring
 

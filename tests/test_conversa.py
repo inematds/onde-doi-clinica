@@ -63,6 +63,26 @@ class Conversa(Caso):
         self.assertIn('fisioterapeuta', self.fala(pid, 'posso fazer de noite?')['texto'])
         self.assertEqual(len(painel.resumo(self.db)['fila']), 1)
 
+    def test_nao_com_algo_a_mais_nao_libera(self):
+        for i, t in enumerate(('não, estou sem ar', 'não, só dói quando piso e não tenho firmeza')):
+            pid, _ = self.pessoa(f'n{i}@exemplo.invalid')
+            self.fala(pid, 'dói o joelho', t)
+            self.assertEqual(self.fala(pid, '5')['exercicios'], [], t)
+
+    def test_nota_que_subiu_na_mesma_frase(self):
+        pid, _ = self.pessoa()
+        self.fala(pid, 'dói o joelho', 'não', '3', 'a dor foi de 2 para 9')
+        self.assertEqual(pessoas.por_id(self.db, pid)['situacao'], 'pausada')
+        pid, _ = self.pessoa('c@exemplo.invalid')
+        self.assertIn('um número só', self.fala(pid, 'dói o joelho', 'não', '3', 'dor 2, às vezes 9')['texto'])
+
+    def test_piorou_manda_parar(self):
+        pid, _ = self.pessoa()
+        r = self.fala(pid, 'dói o joelho', 'não', '3', 'piorou depois do exercício')
+        self.assertIn('pare os movimentos', r['texto'])
+        self.assertEqual(r['exercicios'], [])
+        self.assertEqual(painel.resumo(self.db)['fila'][0]['motivo'], 'disse que piorou')
+
     def test_plano_do_fisio_vence(self):
         pid, _ = self.pessoa()
         painel.plano(self.db, pid, {'itens': [{'exercicio': 'pendulo', 'dose': '1 vez ao dia'}]})

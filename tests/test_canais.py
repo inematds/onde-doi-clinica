@@ -58,18 +58,20 @@ class Email(Caso):
     def test_caixa_de_entrada_simulada(self):
         with self.assertRaises(base.Erro):
             canais.buscar_emails(self.db)
-        self.ligar(CLINICA_EMAIL='ligado', EMAIL_ENDERECO='clinica@exemplo.invalid', EMAIL_USUARIO='u', EMAIL_SENHA='s', SMTP_SERVIDOR='127.0.0.1', SMTP_PORTA='1', IMAP_SERVIDOR='x')
+        self.ligar(CLINICA_EMAIL='ligado', EMAIL_ENDERECO='clinica@exemplo.invalid', EMAIL_USUARIO='u', EMAIL_SENHA='s', SMTP_SERVIDOR='127.0.0.1', SMTP_PORTA='1', IMAP_SERVIDOR='x', EMAIL_AUTENTICADOR='mx.exemplo.invalid')
 
         class Falso:
             vistas = []
             def login(self, *a): pass
             def select(self, *a): pass
             def search(self, *a): return 'OK', [b'1']
-            def fetch(self, *a): return 'OK', [(b'1', EML)]
+            def fetch(self, *a): return 'OK', [(b'1', b'Authentication-Results: mx.exemplo.invalid; spf=pass; dmarc=pass\r\n' + EML)]
             def store(self, i, *a): self.vistas.append(i)
             def logout(self): pass
         self.assertEqual(canais.buscar_emails(self.db, Falso()), 1)
         self.assertEqual(Falso.vistas, [b'1'])
+        for falso in (b'', b'Authentication-Results: outro.invalid; dmarc=pass\r\n', b'Authentication-Results: mx.exemplo.invalid; dmarc=fail\r\nAuthentication-Results: mx.exemplo.invalid; dmarc=pass\r\n'):
+            self.assertIsNone(canais.receber_email(self.db, falso + eml('oi', 'z')))  # remetente sem o carimbo do provedor
         self.assertTrue(self.saidas()[-1]['status'].startswith('falhou'))  # servidor fora: fica registrado, não some
 
 

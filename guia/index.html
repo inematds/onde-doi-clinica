@@ -598,8 +598,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="ops" data-grupo role="group" aria-label="Resposta da pessoa"><button type="button" data-ver="a">“Não tenho nenhum”</button><button type="button" data-ver="b">“Sim, tenho”</button><button type="button" data-ver="c">“Acho que não”</button></div>
 <div aria-live="polite">
 <div class="cx" data-caso="a"><h5>Pergunta a dor de 0 a 10 e manda dois exercícios</h5><p>Vão com desenho animado, foto, passos, dose e fonte. No fim, ele pede que a pessoa volte e conte como foi.</p></div>
-<div class="cx" data-caso="b"><h5>Não manda exercício nenhum</h5><p>Orienta a procurar avaliação, diz quando ligar 192 e põe o aviso no topo do seu painel. Os exercícios ficam em pausa até você liberar.</p></div>
-<div class="cx" data-caso="c"><h5>Pergunta de novo</h5><p>Resposta em dúvida não abre exercício. O sistema pede um sim ou um não.</p></div>
+<div class="cx" data-caso="b"><h5>Não manda exercício nenhum</h5><p>Orienta a procurar avaliação, diz quando ligar 192 e põe o aviso no topo do seu painel. Os exercícios ficam em pausa, e os que ela já tinha somem da conversa, até você liberar.</p></div>
+<div class="cx" data-caso="c"><h5>Pergunta de novo</h5><p>Só um “não” limpo abre exercício. O sistema pede um sim ou um não.</p></div>
 </div>
 </div>
 <div class="faca-cab"><p class="kicker">Como fazer</p>
@@ -642,11 +642,11 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </ol>
 <div class="quiz"><h4>Confira se ficou claro</h4>
 <p>Um paciente viu o desenho “por dentro” e pergunta se o músculo dele vai ficar igual. O que você responde?</p>
-<div class="ops"><button type="button" data-q="Não. O desenho não prevê o resultado de ninguém.">Que sim, se ele fizer todos os dias</button><button type="button" data-q="Não. É o mesmo desenho para todo mundo.">Que o desenho vem do exame dele</button><button type="button" data-q="ok|Certo. Ela explica o movimento. O resultado depende da avaliação de cada um.">Que é uma ilustração do movimento</button></div>
+<div class="ops"><button type="button" data-q="Não. O desenho não prevê o resultado de ninguém.">Que sim, se ele fizer todos os dias</button><button type="button" data-q="Não. É o mesmo desenho para todo mundo.">Que o desenho veio do exame dele</button><button type="button" data-q="ok|Certo. Ela explica o movimento. O resultado depende da avaliação de cada um.">Que o desenho só ilustra o gesto</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Mais fundo</h4>
 <details><summary>De onde vêm os exercícios?</summary><p>De folhetos de saúde para pacientes: serviços do NHS (a saúde pública britânica), AAOS (ortopedistas dos Estados Unidos) e Versus Arthritis. Cada exercício mostra o link. O erro comum foi escrito por este projeto e pede a sua conferência.</p></details>
-<details><summary>E as fotos?</summary><p>São pessoas criadas por IA, uma foto por exercício. Elas servem para e-mail e mensagem, onde a animação do site não abre; ali vai também uma versão animada em GIF.</p></details>
+<details><summary>E as fotos?</summary><p>São pessoas criadas por IA, uma foto por exercício. No e-mail e no Telegram, a foto vai junto com uma versão animada (GIF). No WhatsApp vai só a foto, com os passos escritos.</p></details>
 </div>
 <p class="analogia"><b>Como no dia a dia:</b> o professor que faz o movimento na sua frente, depois imita o seu erro, e aí você entende.</p>
 <p class="guarde"><span>Guarde isto</span> Certo, errado e por dentro: três vistas do mesmo movimento.</p>
@@ -670,14 +670,14 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <h4 class="faca-t">Um dia de acompanhamento no painel</h4></div>
 <ol class="faz">
 <li><div><h5>Você</h5><p>Abra o <a href="https://inematds.github.io/onde-doi-clinica/app/painel/">painel de exemplo</a> e toque em “Abrir ficha” no primeiro alerta.</p></div><div><h5>Aparece</h5><p>A conversa, o gráfico da dor, o plano e as anotações de uma pessoa fictícia.</p></div><div><h5>Se der errado</h5><p>Os botões avisam que ali nada é gravado. No kit instalado eles funcionam.</p></div></li>
-<li><div><h5>No kit instalado</h5><p>Entre com a sua senha, escreva a conduta no alerta e escolha se libera os exercícios.</p></div><div><h5>Aparece</h5><p>“Alerta resolvido e registrado.” A triagem é feita de novo antes do próximo exercício.</p></div><div><h5>Se der errado</h5><p>Sem a conduta escrita, o alerta não fecha. É de propósito: fica o registro.</p></div></li>
+<li><div><h5>No kit instalado</h5><p>Entre com a sua senha, escreva a conduta no alerta e escolha se libera os exercícios.</p></div><div><h5>Aparece</h5><p>“Alerta resolvido e registrado.” Dali em diante, a conversa refaz a triagem antes de mandar exercício.</p></div><div><h5>Se der errado</h5><p>Sem a conduta escrita, o alerta não fecha. É de propósito: fica o registro.</p></div></li>
 </ol>
 <div class="quiz"><h4>Confira se ficou claro</h4>
 <p>Você resolveu o alerta da Célia e liberou os exercícios. O que acontece na próxima mensagem dela?</p>
-<div class="ops"><button type="button" data-q="ok|Certo. Liberar não pula a pergunta dos sinais de alerta.">O sistema refaz a triagem antes de mandar exercício</button><button type="button" data-q="Não. Antes ele pergunta de novo pelos sinais de alerta.">O sistema manda na hora os exercícios que faltavam</button><button type="button" data-q="Não. A conversa segue no mesmo lugar e aparece no painel.">A mensagem vai direto para o e-mail da clínica</button></div>
+<div class="ops"><button type="button" data-q="ok|Certo. Liberar não pula a pergunta dos sinais de alerta. Só o que você mesmo envia pelo painel vai na hora.">O sistema refaz a triagem antes de mandar exercício</button><button type="button" data-q="Não. Antes ele pergunta de novo pelos sinais de alerta.">O sistema manda na hora os exercícios que faltavam</button><button type="button" data-q="Não. A conversa segue no mesmo lugar e aparece no painel.">A mensagem vai direto para o e-mail da clínica</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Mais fundo</h4>
-<details><summary>Dá para receber por e-mail, Telegram e WhatsApp?</summary><p>O kit traz os três prontos para ligar, mas desligados. Foram testados com simulação, não com contas reais. Ligar pede as suas contas e um servidor com endereço seguro. O chat do site já funciona.</p></details>
+<details><summary>Dá para receber por e-mail, Telegram e WhatsApp?</summary><p>O kit traz os três prontos para ligar, mas desligados. Foram testados com simulação, não com contas reais. Ligar pede as suas contas e um servidor com endereço seguro. No e-mail, o sistema ignora mensagem que o seu provedor não confirmou ser daquele remetente. O chat do site já funciona.</p></details>
 <details><summary>Posso montar um plano para cada pessoa?</summary><p>Sim. Com plano, o sistema só manda o que você escolheu. Sem plano, usa os exercícios da região da dor.</p></details>
 </div>
 <p class="analogia"><b>Como no dia a dia:</b> a prancheta da clínica que se preenche sozinha e fica com a folha urgente sempre em cima.</p>
@@ -707,7 +707,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </ol>
 <div class="quiz"><h4>Confira se ficou claro</h4>
 <p>A IA criou um exercício com fonte de hospital e um desenho bonito. O paciente já pode receber?</p>
-<div class="ops"><button type="button" data-q="Não. A fonte é obrigatória, mas não basta.">Sim, porque a fonte é de hospital</button><button type="button" data-q="ok|Certo. Quem libera é o profissional, com nome e data.">Ainda não, falta a sua aprovação</button><button type="button" data-q="Não. Nenhum rascunho sai, em região nenhuma.">Sim, se a região da dor for a mesma</button></div>
+<div class="ops"><button type="button" data-q="Não. A fonte é obrigatória, mas não basta.">Pode, porque a fonte é de hospital</button><button type="button" data-q="ok|Certo. Quem libera é o profissional, com nome e data.">Pode, depois que você aprovar</button><button type="button" data-q="Não. Nenhum rascunho sai, em região nenhuma.">Pode, se a região da dor for a mesma</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Mais fundo</h4>
 <details><summary>A IA pode errar o exercício?</summary><p>Pode. Ela pode entender mal a fonte ou montar uma postura ruim. Por isso o rascunho mostra o link: a conferência é ler a página e comparar com o desenho.</p></details>
@@ -853,7 +853,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="kicker">Medido</p>
 <h2>Conferido nos testes, em 27/12/2026</h2>
 <div class="numeros">
-<div class="numero"><b>47 de 47</b><span>testes automáticos passando: triagem, senha, rascunho, privacidade e os canais, com simulação.</span></div>
+<div class="numero"><b>52 de 52</b><span>testes automáticos passando: triagem, senha, rascunho, privacidade e os canais, com simulação.</span></div>
 <div class="numero"><b>26 de 26</b><span>conferências no navegador, do cadastro à resposta do fisioterapeuta, no celular e no computador.</span></div>
 <div class="numero"><b>20</b><span>exercícios em 8 regiões, com o desenho e a foto conferidos um a um.</span></div>
 <div class="numero"><b>0</b><span>pacientes reais usaram este kit até agora. Ele ainda não foi testado em clínica.</span></div>
@@ -866,6 +866,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <h2>Perguntas antes de começar</h2>
 <div class="faq">
 <details><summary>Preciso programar?</summary><p>Não. Você cola o pedido e a IA instala. No dia a dia, é um site: você entra no painel com a senha.</p></details>
+<details><summary>Nunca usei Claude Code nem Codex. Por onde começo?</summary><p>Pela demonstração e pelo painel de exemplo, que só pedem o navegador. Se gostar, instale um dos dois pelo site oficial (<a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> ou <a href="https://openai.com/codex/" target="_blank" rel="noopener">Codex</a>), crie uma pasta vazia, abra o programa nela e cole o pedido. Ele conversa em português.</p></details>
 <details><summary>O paciente precisa instalar alguma coisa?</summary><p>Não. Ele abre o endereço no navegador do celular. Para isso, o kit precisa estar num servidor seu; só no seu computador, abre apenas ali.</p></details>
 <details><summary>Qual a diferença para o Onde Dói e o Onde Dói DR?</summary><p>O <a href="https://inematds.github.io/onde-doi/guia/">Onde Dói</a> é para a pessoa sozinha. O <a href="https://inematds.github.io/onde-doi-dr/guia/">Onde Dói DR</a> é um painel sem servidor, em que o paciente manda o relatório. Aqui a conversa acontece dentro do sistema e o registro é automático.</p></details>
 <details><summary>E o Atende Fisioterapia?</summary><p>O <a href="https://inematds.github.io/atende-fisioterapia/guia/">Atende Fisioterapia</a> cuida da agenda, das sessões e das confirmações. Este cuida da dor e do exercício em casa.</p></details>

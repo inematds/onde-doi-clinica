@@ -16,7 +16,7 @@ from email.utils import make_msgid, parseaddr
 from . import base, biblioteca, conversa, pessoas
 
 V = os.environ.get
-PRECISA = {'email': ('EMAIL_ENDERECO', 'EMAIL_USUARIO', 'EMAIL_SENHA', 'SMTP_SERVIDOR'), 'telegram': ('TELEGRAM_TOKEN', 'TELEGRAM_SEGREDO'),
+PRECISA = {'email': ('EMAIL_ENDERECO', 'EMAIL_USUARIO', 'EMAIL_SENHA', 'SMTP_SERVIDOR', 'EMAIL_AUTENTICADOR'), 'telegram': ('TELEGRAM_TOKEN', 'TELEGRAM_SEGREDO'),
            'whatsapp': ('EVOLUTION_URL', 'EVOLUTION_API_KEY', 'EVOLUTION_INSTANCIA', 'WHATSAPP_SEGREDO')}
 
 
@@ -138,8 +138,17 @@ def corta_citacao(t):
     return '\n'.join(fora).strip()
 
 
+def remetente_confere(m):
+    """O remetente de um e-mail é fácil de falsificar. Só vale o carimbo do SEU provedor (EMAIL_AUTENTICADOR), que é o primeiro cabeçalho
+    Authentication-Results, com dmarc=pass."""
+    quem, _, resto = str((m.get_all('Authentication-Results') or [''])[0]).partition(';')
+    return quem.split()[:1] == [V('EMAIL_AUTENTICADOR')] and re.search(r'\bdmarc=pass\b', resto, re.I) is not None
+
+
 def receber_email(db, bruto):
     m = message_from_bytes(bruto, policy=policy.default)
+    if ligado('email') and not remetente_confere(m):
+        return None
     nome, de = parseaddr(str(m.get('From', '')))
     de = de.lower()
     auto = str(m.get('Auto-Submitted', 'no')).lower() != 'no' or m.get('List-Id') or str(m.get('Precedence', '')).lower() in ('bulk', 'list', 'junk')

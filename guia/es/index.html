@@ -530,6 +530,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 <main id="conteudo">
 
+
+
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">Para qué sirve este kit</p>
 <p class="frase"><strong>Instalas en la clínica un sitio de conversación y un panel para hacer seguimiento a quienes tienen dolor.</strong> Este kit gratuito trae tres cosas:</p>
@@ -540,6 +542,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </ul>
 <p class="mut">No hace diagnósticos ni reemplaza la consulta. El kit funciona en tu computadora o servidor; en internet abierto solo quedan la demostración y un panel con personas ficticias. Las pantallas están en portugués.</p>
 </div></div></section>
+
+
 
 <section id="quem"><div class="wrap">
 <p class="kicker">Por dónde empezar</p>
@@ -552,6 +556,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <a class="mp" href="#parte-4"><img alt="Cajón de archivero con fichas iluminadas" height="507" loading="lazy" src="../assets/quem-4.jpg" width="760"><span class="mp-n">4 · La biblioteca</span><b>“Quería reunir los ejercicios que ya uso.”</b><span class="mp-d">Mira cómo crear un ejercicio nuevo y guardarlo para usarlo otra vez.</span></a>
 </div>
 </div></section>
+
+
 
 <section id="passos"><div class="wrap">
 <figure class="largo topo-sec"><img alt="Resumen del proyecto en seis cuadros: conversación, evaluación inicial, animación, foto, panel y biblioteca" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
@@ -583,139 +589,143 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </div>
 </div></section>
 
+
+
 <section id="jeitos"><div class="wrap">
 <p class="kicker">Las 4 partes</p>
 <h2>¿Qué pasa entre el “me duele aquí” y la próxima sesión?</h2>
 <p class="sub">Piensa en una clínica: la recepción que pregunta, el profesor que muestra, la tablilla que anota y el archivador que guarda.</p>
 <nav class="trilha" aria-label="Las 4 partes"><a href="#parte-1">1. La conversación</a><a href="#parte-2">2. El movimiento</a><a href="#parte-3">3. El panel</a><a href="#parte-4">4. La biblioteca</a></nav>
 
+
+
 <article class="parte" id="parte-1" aria-labelledby="p1h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p1h">¿Cómo cuenta la persona su dolor y recibe el ejercicio?</h3>
-<p class="resposta">Escribe como habla: “me duele abajo en la espalda”. El sistema pregunta por las <b>señales de alerta antes de cualquier movimiento</b>. Solo después muestra los ejercicios de esa zona.</p>
+<p class="resposta">Escribe tal como habla: “me duele abajo en la espalda”. El sistema pregunta por las <b>señales de alarma antes de cualquier movimiento</b>. Solo después muestra los ejercicios para esa zona.</p>
 </div><figure><img alt="Celular de pie con globos de conversación iluminados junto a una colchoneta" height="505" loading="lazy" src="../assets/parte-1.jpg" width="900"></figure></div>
 <div class="lab">
-<h4>Responde las preguntas iniciales y mira qué hace el sistema</h4>
+<h4>Responde el triaje y mira lo que hace el sistema</h4>
 <div class="ops" data-grupo role="group" aria-label="Respuesta de la persona"><button type="button" data-ver="a">“No tengo ninguna”</button><button type="button" data-ver="b">“Sí, tengo”</button><button type="button" data-ver="c">“Creo que no”</button></div>
 <div aria-live="polite">
-<div class="cx" data-caso="a"><h5>Pregunta el dolor de 0 a 10 y envía dos ejercicios</h5><p>Llegan con dibujo animado, foto, pasos, dosis y fuente. Al final, le pide a la persona que vuelva y cuente cómo le fue.</p></div>
-<div class="cx" data-caso="b"><h5>No envía ningún ejercicio</h5><p>Le indica que busque una evaluación, le dice cuándo llamar al 192 y pone el aviso arriba en tu panel. Los ejercicios quedan en pausa hasta que los liberes.</p></div>
-<div class="cx" data-caso="c"><h5>Vuelve a preguntar</h5><p>Una respuesta con dudas no abre ejercicios. El sistema pide un sí o un no.</p></div>
+<div class="cx" data-caso="a"><h5>Pregunta cuánto duele de 0 a 10 y envía dos ejercicios</h5><p>Van con dibujo animado, foto, pasos, dosis y fuente. Al final, le pide a la persona que vuelva y cuente cómo le fue.</p></div>
+<div class="cx" data-caso="b"><h5>No envía ningún ejercicio</h5><p>Le recomienda buscar una valoración médica, le dice cuándo llamar al 192 y pone el aviso arriba en tu panel. Los ejercicios quedan en pausa, y los que ya tenía desaparecen de la conversación, hasta que los autorices.</p></div>
+<div class="cx" data-caso="c"><h5>Vuelve a preguntar</h5><p>Solo un “no” claro da acceso a los ejercicios. El sistema pide un sí o un no.</p></div>
 </div>
 </div>
 <div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
 <h4 class="faca-t">Tu primera conversación, contigo en el lugar del paciente</h4></div>
 <ol class="faz">
-<li><div><h5>Tú</h5><p>Abre la <a href="https://inematds.github.io/onde-doi-clinica/app/">demostración</a> y escribe dónde te duele. No necesitas registrarte.</p></div><div><h5>Aparece</h5><p>La lista de señales de alerta de esa zona, con el botón “Não tenho nenhum desses”.</p></div><div><h5>Si algo falla</h5><p>“No entendí el lugar” quiere decir que faltó la parte del cuerpo. Escribe “rodilla” o toca su botón.</p></div></li>
-<li><div><h5>En el kit instalado</h5><p>La persona entra con correo <b>o</b> teléfono y acepta el aviso sobre datos de salud.</p></div><div><h5>Aparece</h5><p>“Guarda tu código”, con diez letras y números. Con él se vuelve a abrir la conversación.</p></div><div><h5>Si algo falla</h5><p>¿Perdió el código? Generas otro en su ficha, y el anterior deja de servir.</p></div></li>
+<li><div><h5>Tú</h5><p>Abre la <a href="https://inematds.github.io/onde-doi-clinica/app/">demostración</a> y escribe dónde te duele. No necesitas registrarte.</p></div><div><h5>Aparece</h5><p>La lista de señales de alarma de esa zona, con el botón “Não tenho nenhum desses”.</p></div><div><h5>Si algo falla</h5><p>“No entendí el lugar” quiere decir que faltó la parte del cuerpo. Escribe “rodilla” o toca el botón de esa parte.</p></div></li>
+<li><div><h5>En el kit instalado</h5><p>La persona entra con correo <b>o</b> teléfono y acepta el aviso sobre datos de salud.</p></div><div><h5>Aparece</h5><p>“Guarda tu código”, con diez letras y números. Con ese código se vuelve a abrir la conversación.</p></div><div><h5>Si algo falla</h5><p>¿Perdió el código? Generas otro en su ficha, y el anterior deja de servir.</p></div></li>
 </ol>
 <div class="quiz"><h4>Comprueba si quedó claro</h4>
 <p>Una persona ya hizo los ejercicios ayer y hoy escribe: “ahora siento hormigueo en la pierna”. ¿Qué hace el sistema?</p>
-<div class="ops"><button type="button" data-q="No. Las señales de alerta valen en cualquier mensaje, no solo en el primero.">Envía otro ejercicio para la misma zona</button><button type="button" data-q="ok|Correcto. Todos los mensajes pasan por la revisión, incluso semanas después.">Pausa los ejercicios y te avisa en el panel</button><button type="button" data-q="No. El aviso sale al momento, sin depender del puntaje.">Espera el próximo puntaje de dolor para decidir</button></div>
+<div class="ops"><button type="button" data-q="No. Las señales de alarma valen en cualquier mensaje, no solo en el primero.">Envía otro ejercicio para la misma zona</button><button type="button" data-q="ok|Correcto. Todos los mensajes pasan por la revisión, incluso semanas después.">Pausa los ejercicios y te avisa en el panel</button><button type="button" data-q="No. El aviso sale al instante, sin depender del puntaje.">Espera el próximo puntaje de dolor para decidir</button></div>
 <p class="dito" aria-live="polite"></p></div>
-<div class="fundo"><h4>Más a fondo</h4>
-<details><summary>¿Y si otra persona escribe el correo de mi paciente?</summary><p>Abre una conversación nueva y vacía. El contacto todavía no se confirma en esta versión; por eso nunca abre una conversación anterior. En el panel, ves que dos fichas tienen el mismo contacto y las unes solo después de confirmarlo con la persona.</p></details>
+<div class="fundo"><h4>Para saber más</h4>
+<details><summary>¿Y si otra persona escribe el correo de mi paciente?</summary><p>Se le abre una conversación nueva y vacía. En esta versión, el contacto todavía no se confirma; por eso nunca abre una conversación anterior. En el panel, ves que dos fichas tienen el mismo contacto y solo las unes después de confirmarlo con la persona.</p></details>
 <details><summary>¿Qué partes del cuerpo conoce?</summary><p>Cuello, hombro, espalda, zona lumbar, cadera, rodilla, tobillo y muñeca. Si la persona habla de otra parte, dice que no entendió y, la segunda vez, te pasa el mensaje.</p></details>
 </div>
 <p class="analogia"><b>Como en el día a día:</b> la recepcionista que pregunta “¿tienes fiebre, te caíste, sientes hormigueo?” antes de enviarte a la sala de ejercicios.</p>
-<p class="guarde"><span>Recuerda esto</span> Primero las preguntas de alerta, después el movimiento. En cada conversación.</p>
+<p class="guarde"><span>Recuerda esto</span> Primero el triaje, después el movimiento. En todas las conversaciones.</p>
 </article>
 
 <article class="parte" id="parte-2" aria-labelledby="p2h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p2h">¿Cómo sabe la persona si lo está haciendo bien?</h3>
-<p class="resposta">Cada ejercicio tiene dos animaciones. Una muestra <b>la forma correcta junto al error común</b>. La otra muestra, en un dibujo sencillo del cuerpo, qué se estira o trabaja por dentro.</p>
-</div><figure><img alt="Modelo anatómico de rodilla y columna sobre un pedestal, con luz verde al fondo" height="505" loading="lazy" src="../assets/parte-2.jpg" width="900"></figure></div>
+<p class="resposta">Cada ejercicio tiene dos animaciones. Una muestra <b>la forma correcta junto al error común</b>. La otra muestra, en un dibujo simple del cuerpo, qué se estira o trabaja por dentro.</p>
+</div><figure><img alt="Modelo anatómico de rodilla y columna sobre un pedestal, con luz verde de fondo" height="505" loading="lazy" src="../assets/parte-2.jpg" width="900"></figure></div>
 <div class="lab">
 <h4>Cambia la vista del mismo ejercicio, el puente</h4>
 <div class="ops" data-grupo role="group" aria-label="Vista del ejercicio"><button type="button" data-ver="a">Forma correcta</button><button type="button" data-ver="b">Error común</button><button type="button" data-ver="c">Por dentro</button></div>
 <div aria-live="polite">
 <div class="cx" data-caso="a"><h5>La cadera sube hasta formar una línea recta</h5><img class="odc-des" src="../assets/ponte-certo.svg" alt="Animación: una persona acostada levanta la cadera hasta alinear hombro, cadera y rodilla" width="400" height="300" loading="lazy"></div>
-<div class="cx" data-caso="b"><h5>La cadera pasó la línea y la zona lumbar se arqueó</h5><img class="odc-des" src="../assets/ponte-erro.svg" alt="Animación: la persona levanta demasiado la cadera y arquea la zona lumbar" width="400" height="300" loading="lazy"></div>
-<div class="cx" data-caso="c"><h5>El glúteo se acorta para levantar la cadera</h5><img class="odc-des" src="../assets/ponte-dentro.svg" alt="Ilustración: esqueleto y músculo del glúteo durante el puente" width="400" height="300" loading="lazy"><small>Ilustración simplificada. No es un examen ni una promesa de resultados.</small></div>
+<div class="cx" data-caso="b"><h5>La cadera se pasó de la línea y la zona lumbar se arqueó</h5><img class="odc-des" src="../assets/ponte-erro.svg" alt="Animación: la persona levanta demasiado la cadera y arquea la zona lumbar" width="400" height="300" loading="lazy"></div>
+<div class="cx" data-caso="c"><h5>El glúteo se acorta para levantar la cadera</h5><img class="odc-des" src="../assets/ponte-dentro.svg" alt="Ilustración: esqueleto y músculo del glúteo durante el puente" width="400" height="300" loading="lazy"><small>Ilustración simplificada. No es un examen ni promete resultados.</small></div>
 </div>
 </div>
 <div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
 <h4 class="faca-t">Mostrar el movimiento sin tener que explicarlo otra vez</h4></div>
 <ol class="faz">
-<li><div><h5>Tú</h5><p>En la demostración, abre un ejercicio y toca “Erro comum” y “Por dentro”.</p></div><div><h5>Aparece</h5><p>El dibujo en movimiento. Hay un botón “Parar” para quien prefiere la imagen quieta.</p></div><div><h5>Si algo sale mal</h5><p>Si el dispositivo está configurado para reducir el movimiento, el dibujo se abre quieto. Toca “Mover”.</p></div></li>
-<li><div><h5>En el panel</h5><p>Abre la ficha, escribe el mensaje y marca los ejercicios que quieres enviar con él.</p></div><div><h5>Aparece</h5><p>“Enviado”, y el ejercicio aparece en la conversación de la persona.</p></div><div><h5>Si algo sale mal</h5><p>“Exercícios em pausa por alerta” quiere decir que hay un aviso abierto. Resuelve primero el aviso.</p></div></li>
+<li><div><h5>Tú</h5><p>En la demostración, abre un ejercicio y toca “Erro comum” y “Por dentro”.</p></div><div><h5>Aparece</h5><p>El dibujo en movimiento. Hay un botón “Parar” para quien prefiere la imagen quieta.</p></div><div><h5>Si algo sale mal</h5><p>Si el dispositivo está configurado para reducir el movimiento, el dibujo ya se abre quieto. Toca “Mover”.</p></div></li>
+<li><div><h5>En el panel</h5><p>Abre la ficha, escribe el mensaje y marca los ejercicios que van incluidos.</p></div><div><h5>Aparece</h5><p>“Enviado”, y el ejercicio aparece en la conversación de la persona.</p></div><div><h5>Si algo sale mal</h5><p>“Exercícios em pausa por alerta” quiere decir que hay un aviso abierto. Resuelve primero el aviso.</p></div></li>
 </ol>
 <div class="quiz"><h4>Comprueba si quedó claro</h4>
 <p>Un paciente vio el dibujo “por dentro” y pregunta si su músculo va a quedar igual. ¿Qué le respondes?</p>
-<div class="ops"><button type="button" data-q="No. El dibujo no predice el resultado de nadie.">Que sí, si lo hace todos los días</button><button type="button" data-q="No. Es el mismo dibujo para todos.">Que el dibujo sale de su examen</button><button type="button" data-q="ok|Correcto. Explica el movimiento. El resultado depende de la evaluación de cada persona.">Que es una ilustración del movimiento</button></div>
+<div class="ops"><button type="button" data-q="No. El dibujo no predice el resultado de nadie.">Que sí, si lo hace todos los días</button><button type="button" data-q="No. Es el mismo dibujo para todos.">Que el dibujo salió de su examen</button><button type="button" data-q="ok|Correcto. El dibujo explica el movimiento. El resultado depende de la evaluación de cada persona.">Que el dibujo solo ilustra el gesto</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Más a fondo</h4>
-<details><summary>¿De dónde vienen los ejercicios?</summary><p>De folletos de salud para pacientes: servicios del NHS (la salud pública británica), AAOS (ortopedistas de Estados Unidos) y Versus Arthritis. Cada ejercicio muestra el enlace. El error común fue escrito por este proyecto y necesita que tú lo revises.</p></details>
-<details><summary>¿Y las fotos?</summary><p>Son personas creadas por IA, una foto por ejercicio. Sirven para el correo y los mensajes, donde la animación del sitio no se abre; allí también va una versión animada en GIF.</p></details>
+<details><summary>¿De dónde vienen los ejercicios?</summary><p>De folletos de salud para pacientes: servicios del NHS (la salud pública británica), AAOS (ortopedistas de Estados Unidos) y Versus Arthritis. Cada ejercicio muestra el enlace. El error común lo escribió este proyecto y necesita tu revisión.</p></details>
+<details><summary>¿Y las fotos?</summary><p>Son personas creadas por IA, una foto por ejercicio. Por correo y por Telegram, la foto va junto con una versión animada (GIF). Por WhatsApp va solo la foto, con los pasos escritos.</p></details>
 </div>
-<p class="analogia"><b>Como en el día a día:</b> el profesor que hace el movimiento frente a ti, después imita tu error, y entonces entiendes.</p>
-<p class="guarde"><span>Recuerda esto</span> Correcto, incorrecto y por dentro: tres vistas del mismo movimiento.</p>
+<p class="analogia"><b>Como en el día a día:</b> el profesor que hace el movimiento frente a ti, después imita tu error, y ahí entiendes.</p>
+<p class="guarde"><span>Recuerda esto</span> Bien, mal y por dentro: tres vistas del mismo movimiento.</p>
 </article>
 
 <article class="parte" id="parte-3" aria-labelledby="p3h">
 <div class="p-topo"><div>
-<h3 class="p-tit" id="p3h">¿Cómo haces seguimiento sin llamar a cada uno?</h3>
-<p class="resposta">Todo lo que la persona escribe queda en su ficha: conversación, ejercicios enviados, notas de dolor y si los hizo o no. El panel abre con <b>quién te necesita hoy</b>.</p>
+<h3 class="p-tit" id="p3h">¿Cómo haces el seguimiento sin llamar a cada uno?</h3>
+<p class="resposta">Todo lo que la persona escribe queda en su ficha: conversación, ejercicios enviados, niveles de dolor y si los hizo o no. El panel se abre mostrando <b>quién te necesita hoy</b>.</p>
 </div><figure><img alt="Pantalla con una línea de dolor que baja y una campana de aviso encendida" height="505" loading="lazy" src="../assets/parte-3.jpg" width="900"></figure></div>
 <div class="lab">
 <h4>Elige el mensaje del paciente y mira dónde aparece</h4>
-<div class="ops" data-grupo role="group" aria-label="Mensaje del paciente"><button type="button" data-ver="a">“lo hice, dolor 3”</button><button type="button" data-ver="b">“dolor 9”</button><button type="button" data-ver="c">“¿puedo de noche?”</button></div>
+<div class="ops" data-grupo role="group" aria-label="Mensaje del paciente"><button type="button" data-ver="a">“lo hice, dolor 3”</button><button type="button" data-ver="b">“dolor 9”</button><button type="button" data-ver="c">“¿puedo hacerlo de noche?”</button></div>
 <div aria-live="polite">
-<div class="cx" data-caso="a"><h5>Se vuelve un punto del gráfico</h5><p>La nota entra en la línea del dolor y cuenta como día cumplido. Nadie tiene que anotar.</p></div>
-<div class="cx" data-caso="b"><h5>Genera alerta y pausa los ejercicios</h5><p>Un dolor de 8 o más, o que sube 3 puntos, pausa y avisa. Son límites de este kit, no una guía clínica, y puedes cambiarlos.</p></div>
-<div class="cx" data-caso="c"><h5>Va a la fila de atención</h5><p>El sistema no responde dudas clínicas. Guarda la pregunta y tú respondes desde el panel.</p></div>
+<div class="cx" data-caso="a"><h5>Se convierte en un punto del gráfico</h5><p>El número entra en la línea del dolor y cuenta como día cumplido. Nadie tiene que anotarlo.</p></div>
+<div class="cx" data-caso="b"><h5>Genera una alerta y pausa los ejercicios</h5><p>Un dolor de 8 o más, o que sube 3 puntos, pausa los ejercicios y avisa. Son límites de este kit, no una guía clínica, y puedes cambiarlos.</p></div>
+<div class="cx" data-caso="c"><h5>Pasa a la fila de atención</h5><p>El sistema no responde dudas clínicas. Guarda la pregunta y tú respondes desde el panel.</p></div>
 </div>
 </div>
 <div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
 <h4 class="faca-t">Un día de seguimiento en el panel</h4></div>
 <ol class="faz">
-<li><div><h5>Tú</h5><p>Abre el <a href="https://inematds.github.io/onde-doi-clinica/app/painel/">panel de ejemplo</a> y toca “Abrir ficha” en la primera alerta.</p></div><div><h5>Aparece</h5><p>La conversación, el gráfico del dolor, el plan y las anotaciones de una persona ficticia.</p></div><div><h5>Si algo sale mal</h5><p>Los botones avisan que ahí no se guarda nada. En el kit instalado sí funcionan.</p></div></li>
-<li><div><h5>En el kit instalado</h5><p>Entra con tu contraseña, escribe la conducta en la alerta y elige si liberas los ejercicios.</p></div><div><h5>Aparece</h5><p>“Alerta resuelta y registrada.” El triaje se hace de nuevo antes del siguiente ejercicio.</p></div><div><h5>Si algo sale mal</h5><p>Sin la conducta escrita, la alerta no se cierra. Es a propósito: queda el registro.</p></div></li>
+<li><div><h5>Tú</h5><p>Abre el <a href="https://inematds.github.io/onde-doi-clinica/app/painel/">panel de ejemplo</a> y toca “Abrir ficha” en la primera alerta.</p></div><div><h5>Aparece</h5><p>La conversación, el gráfico del dolor, el plan y las notas de una persona ficticia.</p></div><div><h5>Si algo sale mal</h5><p>Los botones avisan que allí no se guarda nada. En el kit instalado sí funcionan.</p></div></li>
+<li><div><h5>En el kit instalado</h5><p>Entra con tu contraseña, escribe en la alerta las indicaciones a seguir y elige si vuelves a permitir los ejercicios.</p></div><div><h5>Aparece</h5><p>“Alerta resuelta y registrada.” A partir de ahí, la conversación repite la evaluación inicial antes de enviar ejercicios.</p></div><div><h5>Si algo sale mal</h5><p>Si no escribes las indicaciones, la alerta no se cierra. Es a propósito: así queda el registro.</p></div></li>
 </ol>
 <div class="quiz"><h4>Comprueba si quedó claro</h4>
-<p>Resolviste la alerta de Célia y liberaste los ejercicios. ¿Qué pasa en su próximo mensaje?</p>
-<div class="ops"><button type="button" data-q="ok|Correcto. Liberar no se salta la pregunta sobre las señales de alerta.">El sistema repite el triaje antes de mandar ejercicios</button><button type="button" data-q="No. Antes vuelve a preguntar por las señales de alerta.">El sistema manda enseguida los ejercicios que faltaban</button><button type="button" data-q="No. La conversación sigue en el mismo lugar y aparece en el panel.">El mensaje va directo al correo de la clínica</button></div>
+<p>Resolviste la alerta de Célia y volviste a permitir los ejercicios. ¿Qué pasa con su próximo mensaje?</p>
+<div class="ops"><button type="button" data-q="ok|Correcto. Permitir los ejercicios no salta la pregunta sobre las señales de alerta. Solo lo que envías desde el panel sale al instante.">El sistema repite la evaluación inicial antes de enviar ejercicios</button><button type="button" data-q="No. Antes vuelve a preguntar por las señales de alerta.">El sistema envía al instante los ejercicios que faltaban</button><button type="button" data-q="No. La conversación sigue en el mismo lugar y aparece en el panel.">El mensaje va directo al correo de la clínica</button></div>
 <p class="dito" aria-live="polite"></p></div>
-<div class="fundo"><h4>Más a fondo</h4>
-<details><summary>¿Se puede recibir por correo, Telegram y WhatsApp?</summary><p>El kit trae los tres listos para activar, pero apagados. Se probaron con simulación, no con cuentas reales. Para activarlos necesitas tus cuentas y un servidor con dirección segura. El chat del sitio ya funciona.</p></details>
-<details><summary>¿Puedo armar un plan para cada persona?</summary><p>Sí. Con plan, el sistema solo manda lo que elegiste. Sin plan, usa los ejercicios de la zona del dolor.</p></details>
+<div class="fundo"><h4>Para profundizar</h4>
+<details><summary>¿Se puede recibir por correo, Telegram y WhatsApp?</summary><p>El kit trae los tres listos para conectar, pero desactivados. Se probaron con simulaciones, no con cuentas reales. Para activarlos necesitas tus cuentas y un servidor con una dirección segura. En el correo, el sistema ignora los mensajes que tu proveedor no confirmó que sean de ese remitente. El chat del sitio ya funciona.</p></details>
+<details><summary>¿Puedo armar un plan para cada persona?</summary><p>Sí. Con un plan, el sistema solo envía lo que elegiste. Sin plan, usa los ejercicios de la zona del dolor.</p></details>
 </div>
-<p class="analogia"><b>Como en el día a día:</b> la tablilla de la clínica que se llena sola y siempre deja la hoja urgente arriba.</p>
-<p class="guarde"><span>Recuerda esto</span> Miras primero la alerta, después la fila y después el resto.</p>
+<p class="analogia"><b>Como en el día a día:</b> la tablilla de la clínica que se llena sola y siempre deja arriba la hoja urgente.</p>
+<p class="guarde"><span>Recuerda esto</span> Primero miras la alerta, luego la fila y después lo demás.</p>
 </article>
 
 <article class="parte" id="parte-4" aria-labelledby="p4h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p4h">¿Cómo crece la biblioteca sin volverse un desorden?</h3>
-<p class="resposta">Pides un ejercicio nuevo y la IA busca la fuente, escribe los pasos y arma el dibujo. Nace como <b>borrador y no llega a ningún paciente</b> hasta que lo apruebes.</p>
+<p class="resposta">Pides un ejercicio nuevo y la IA busca la fuente, escribe los pasos y arma el dibujo. Nace como <b>borrador y no le llega a ningún paciente</b> hasta que lo apruebes.</p>
 </div><figure><img alt="Archivador con fichas de ejercicios y un sello de aprobación" height="505" loading="lazy" src="../assets/parte-4.jpg" width="900"></figure></div>
 <div class="lab">
 <h4>Cambia la situación del ejercicio nuevo</h4>
 <div class="ops" data-grupo role="group" aria-label="Situación del ejercicio"><button type="button" data-ver="a">Tiene fuente, no lo viste</button><button type="button" data-ver="b">Lo aprobaste</button><button type="button" data-ver="c">Sin fuente</button><button type="button" data-ver="d">Aprobado y luego cambiado</button></div>
 <div aria-live="polite">
-<div class="cx" data-caso="a"><h5>No llega al paciente</h5><p>Se queda solo en tu pantalla de Biblioteca, con la etiqueta “Borrador”.</p></div>
-<div class="cx" data-caso="b"><h5>Llega al paciente</h5><p>Tu nombre y la fecha quedan guardados. Desde ahí sirve para todos, como los demás.</p></div>
-<div class="cx" data-caso="c"><h5>Ni siquiera se puede aprobar</h5><p>El botón lo rechaza. Sin saber de dónde salió, el ejercicio sigue como borrador.</p></div>
-<div class="cx" data-caso="d"><h5>Vuelve a ser borrador</h5><p>Si cambia el texto, el dibujo o la foto, la aprobación se anula y lo revisas de nuevo.</p></div>
+<div class="cx" data-caso="a"><h5>No le llega al paciente</h5><p>Se queda solo en tu pantalla de Biblioteca, con la etiqueta “Borrador”.</p></div>
+<div class="cx" data-caso="b"><h5>Le llega al paciente</h5><p>Tu nombre y la fecha quedan guardados. Desde ese momento sirve para todos, como los demás.</p></div>
+<div class="cx" data-caso="c"><h5>Ni siquiera se puede aprobar</h5><p>El botón lo rechaza. Si no se sabe de dónde salió, el ejercicio sigue como borrador.</p></div>
+<div class="cx" data-caso="d"><h5>Vuelve a ser borrador</h5><p>Si cambia el texto, el dibujo o la foto, se anula la aprobación y lo revisas de nuevo.</p></div>
 </div>
 </div>
-<div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
+<div class="faca-cab"><p class="kicker">Cómo se hace</p>
 <h4 class="faca-t">Un ejercicio nuevo, revisado por ti</h4></div>
 <ol class="faz">
-<li><div><h5>Le pides a la IA</h5><p>“En el kit Onde Dói Clínica, genera un ejemplo de estiramiento para la parte de atrás del muslo, en la zona de la rodilla.”</p></div><div><h5>Aparece</h5><p>“Borrador guardado”, con el nombre del ejercicio y la fuente que encontró.</p></div><div><h5>Si sale mal</h5><p>“SIN FUENTE” quiere decir que no encontró una página confiable. Pídelo de nuevo con otras palabras.</p></div></li>
-<li><div><h5>En el panel</h5><p>Abre Biblioteca, lee la fuente, mira las animaciones, escribe tu nombre y aprueba.</p></div><div><h5>Aparece</h5><p>La etiqueta cambia a “Aprobado”.</p></div><div><h5>Si sale mal</h5><p>¿El dibujo quedó raro? No lo apruebes. Toca “Tirar de uso” y pide otro.</p></div></li>
+<li><div><h5>Se lo pides a la IA</h5><p>“En el kit Onde Dói Clínica, genera un ejemplo de estiramiento para la parte de atrás del muslo, en la zona de la rodilla.”</p></div><div><h5>Aparece</h5><p>“Borrador guardado”, con el nombre del ejercicio y la fuente que encontró.</p></div><div><h5>Si algo sale mal</h5><p>“SIN FUENTE” quiere decir que no encontró una página confiable. Pídelo otra vez con otras palabras.</p></div></li>
+<li><div><h5>En el panel</h5><p>Abre Biblioteca, lee la fuente, mira las animaciones, escribe tu nombre y aprueba.</p></div><div><h5>Aparece</h5><p>La etiqueta cambia a “Aprobado”.</p></div><div><h5>Si algo sale mal</h5><p>¿El dibujo se ve raro? No lo apruebes. Toca “Tirar de uso” y pide otro.</p></div></li>
 </ol>
 <div class="quiz"><h4>Comprueba si quedó claro</h4>
 <p>La IA creó un ejercicio con fuente de un hospital y un dibujo bonito. ¿El paciente ya puede recibirlo?</p>
-<div class="ops"><button type="button" data-q="No. La fuente es obligatoria, pero no basta.">Sí, porque la fuente es de un hospital</button><button type="button" data-q="ok|Correcto. Quien lo autoriza es el profesional, con nombre y fecha.">Todavía no, falta tu aprobación</button><button type="button" data-q="No. Ningún borrador sale, para ninguna zona.">Sí, si la zona del dolor es la misma</button></div>
+<div class="ops"><button type="button" data-q="No. La fuente es obligatoria, pero no basta.">Sí, porque la fuente es de un hospital</button><button type="button" data-q="ok|Correcto. Quien lo libera es el profesional, con nombre y fecha.">Sí, después de que lo apruebes</button><button type="button" data-q="No. Ningún borrador sale, sea cual sea la zona.">Sí, si la zona del dolor es la misma</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Más a fondo</h4>
-<details><summary>¿La IA puede equivocarse con el ejercicio?</summary><p>Sí puede. Puede entender mal la fuente o armar una mala postura. Por eso el borrador muestra el enlace: revisar es leer la página y compararla con el dibujo.</p></details>
-<details><summary>¿Necesito IA para usar lo demás?</summary><p>No. La conversación, el triaje y el panel funcionan sin IA. Ella solo entra para crear un ejercicio o una foto nueva.</p></details>
+<details><summary>¿La IA puede equivocarse con el ejercicio?</summary><p>Sí. Puede entender mal la fuente o armar una mala postura. Por eso el borrador muestra el enlace: para revisarlo, lee la página y compárala con el dibujo.</p></details>
+<details><summary>¿Necesito IA para usar lo demás?</summary><p>No. La conversación, la clasificación de pacientes y el panel funcionan sin IA. Solo se usa para crear un ejercicio o una foto nueva.</p></details>
 </div>
 <p class="analogia"><b>Como en el día a día:</b> el practicante que trae la ficha lista. Solo entra en el archivador con tu sello.</p>
-<p class="guarde"><span>Recuerda esto</span> La IA propone. Tú apruebas. Solo entonces va al paciente.</p>
+<p class="guarde"><span>Recuerda esto</span> La IA propone. Tú apruebas. Solo entonces le llega al paciente.</p>
 </article>
 
 <div class="lado"><h3>Las 4 partes lado a lado</h3>
@@ -726,6 +736,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <tr><th>4 · La biblioteca</th><td data-c="Quién la usa">tú</td><td data-c="Qué se guarda">los ejercicios y quién los aprobó</td><td data-c="¿Usa IA?">solo para crear un ejercicio o una foto</td></tr>
 </tbody></table></div></div>
 </div></section>
+
+
 
 <section id="importantes"><div class="wrap">
 <p class="kicker">Cuestiones importantes</p>
@@ -758,6 +770,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </div>
 </div></section>
 
+
+
 <section id="custos"><div class="wrap">
 <p class="kicker">Cuánto cuesta</p>
 <h2>Qué es gratis y qué consume IA</h2>
@@ -779,6 +793,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="cu-n">Los dos nombres destacados son líneas del archivo de configuración del kit, el <code>.env</code>. Si están vacías, se usa el modelo predeterminado de tu suscripción.</p>
 </div></section>
 
+
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Antes de instalar</p>
 <h2>Qué necesitas tener y qué no promete el kit</h2>
@@ -796,6 +812,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </ul></div>
 </div>
 </div></section>
+
+
 
 <section id="kit"><div class="wrap">
 <p class="kicker">Qué incluye el kit</p>
@@ -818,6 +836,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </ul></div>
 </div>
 </div></section>
+
+
 
 <section id="comecar"><div class="wrap"><div class="col">
 <p class="kicker">Toma el kit</p>
@@ -843,9 +863,13 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </div>
 </div></div></section>
 
+
+
 <section id="video" data-gv-secao hidden><div class="wrap">
 <p class="kicker">Videos</p>
 <h2>Mira el proyecto en video</h2>
+
+
 
 <!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
 
@@ -857,10 +881,10 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 <section id="prova"><div class="wrap">
 <p class="kicker">Medido</p>
-<h2>Verificado en las pruebas, el 27 de diciembre de 2026</h2>
+<h2>Comprobado en las pruebas, el 27 de diciembre de 2026</h2>
 <div class="numeros">
-<div class="numero"><b>47 de 47</b><span>pruebas automáticas aprobadas: triaje, contraseña, borrador, privacidad y los canales, con simulación.</span></div>
-<div class="numero"><b>26 de 26</b><span>verificaciones en el navegador, desde el registro hasta la respuesta del fisioterapeuta, en celular y computadora.</span></div>
+<div class="numero"><b>52 de 52</b><span>pruebas automáticas aprobadas: triaje, contraseña, borrador, privacidad y canales, con simulación.</span></div>
+<div class="numero"><b>26 de 26</b><span>revisiones en el navegador, desde el registro hasta la respuesta del fisioterapeuta, en celular y computadora.</span></div>
 <div class="numero"><b>20</b><span>ejercicios en 8 zonas del cuerpo, con el dibujo y la foto revisados uno por uno.</span></div>
 <div class="numero"><b>0</b><span>pacientes reales han usado este kit hasta ahora. Todavía no se ha probado en una clínica.</span></div>
 </div>
@@ -871,9 +895,10 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="kicker">Preguntas</p>
 <h2>Preguntas antes de empezar</h2>
 <div class="faq">
-<details><summary>¿Necesito saber programar?</summary><p>No. Pegas la instrucción y la IA hace la instalación. En el día a día, es un sitio web: entras al panel con la contraseña.</p></details>
-<details><summary>¿El paciente tiene que instalar algo?</summary><p>No. Abre la dirección en el navegador del celular. Para eso, el kit tiene que estar en un servidor tuyo. Si solo está en tu computadora, se abre únicamente ahí.</p></details>
-<details><summary>¿Qué diferencia hay con Onde Dói y Onde Dói DR?</summary><p><a href="https://inematds.github.io/onde-doi/guia/">Onde Dói</a> es para la persona que lo usa por su cuenta. <a href="https://inematds.github.io/onde-doi-dr/guia/">Onde Dói DR</a> es un panel sin servidor, en el que el paciente envía el informe. Aquí la conversación ocurre dentro del sistema y el registro es automático.</p></details>
+<details><summary>¿Necesito saber programar?</summary><p>No. Pegas la instrucción y la IA instala todo. En el día a día, es un sitio web: entras al panel con tu contraseña.</p></details>
+<details><summary>Nunca usé Claude Code ni Codex. ¿Por dónde empiezo?</summary><p>Por la demostración y el panel de ejemplo, que solo necesitan el navegador. Si te gusta, instala uno de los dos desde el sitio oficial (<a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> o <a href="https://openai.com/codex/" target="_blank" rel="noopener">Codex</a>), crea una carpeta vacía, abre el programa en ella y pega la instrucción. Está en portugués, pero puedes conversar en tu idioma.</p></details>
+<details><summary>¿El paciente necesita instalar algo?</summary><p>No. Abre la dirección en el navegador del celular. Para eso, el kit debe estar en un servidor tuyo; si está solo en tu computadora, se abre únicamente ahí.</p></details>
+<details><summary>¿En qué se diferencia de Onde Dói y Onde Dói DR?</summary><p><a href="https://inematds.github.io/onde-doi/guia/">Onde Dói</a> es para la persona sola. <a href="https://inematds.github.io/onde-doi-dr/guia/">Onde Dói DR</a> es un panel sin servidor, donde el paciente envía el informe. Aquí la conversación ocurre dentro del sistema y el registro es automático.</p></details>
 <details><summary>¿Y Atende Fisioterapia?</summary><p><a href="https://inematds.github.io/atende-fisioterapia/guia/">Atende Fisioterapia</a> se encarga de la agenda, las sesiones y las confirmaciones. Este se encarga del dolor y del ejercicio en casa.</p></details>
 <details><summary>¿Avisa al SAMU o a la familia?</summary><p>No. Ante una señal de alerta, le indica a la persona que llame al 192 y muestra el aviso en el panel. Quienes actúan son las personas.</p></details>
 <details><summary>¿Puedo cambiar los textos y los límites de alerta?</summary><p>Sí. Pídeselo a tu IA y dile qué quieres cambiar. El README muestra en qué archivo está cada cosa.</p></details>

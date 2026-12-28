@@ -292,7 +292,7 @@ con un servidor falso. No inventes indicaciones clínicas, no uses datos reales,
 pruebas pasando antes de cada pieza nueva.
 ```
 
-Verifica: `python3 -m unittest discover -s tests` en el kit completo → `Ran 47 tests` y `OK`
+Verifica: `python3 -m unittest discover -s tests` en el kit completo → `Ran 52 tests` y `OK`
 
 ## 5. Programación de tareas y seguimiento
 

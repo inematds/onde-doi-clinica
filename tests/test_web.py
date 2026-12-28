@@ -30,6 +30,15 @@ class Web(CasoWeb):
         m = self.pede('GET', '/api/conversa', Authorization='Bearer ' + t)[1]['mensagens'][-1]
         self.assertEqual((m['autor'], m['exercicios']), ('fisio', ['gato']))
 
+    def test_pausa_esconde_os_exercicios_ja_enviados(self):
+        t = self.cadastro()['token']
+        for f in ('dói o joelho', 'não', '3'):
+            d = self.fala(t, f)
+        self.assertEqual(len(d['exercicios']), 2)
+        d = self.fala(t, 'agora formiga a perna')
+        self.assertTrue(d['pausada'])
+        self.assertEqual(d['exercicios'], {})
+
     def test_painel_exige_senha(self):
         for m, r in (('GET', 'resumo'), ('GET', 'biblioteca'), ('GET', 'pessoa/1'), ('POST', 'pessoa/1/enviar'), ('POST', 'pessoa/1/apagar'), ('POST', 'biblioteca/ponte')):
             for cab in ({}, {'Cookie': 'painel=x'}):

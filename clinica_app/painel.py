@@ -92,8 +92,8 @@ def liberar(db, pid):
     pessoas.por_id(db, pid)
     if db.execute('SELECT 1 FROM alertas WHERE pessoa_id=? AND resolvido_em IS NULL', (pid,)).fetchone():
         raise base.Erro(409, 'Resolva os alertas abertos antes de liberar.')
-    # volta para o começo: a triagem é feita de novo antes de qualquer exercício automático
-    db.execute("UPDATE pessoas SET situacao='ativa', etapa='dor', tentativas=0 WHERE id=?", (pid,))
+    # volta para o começo: a triagem é feita de novo antes de qualquer exercício automático (o que o fisioterapeuta manda pelo painel vai na hora)
+    db.execute("UPDATE pessoas SET situacao='ativa', etapa='dor', triagem_ok='', tentativas=0 WHERE id=?", (pid,))
     db.execute("UPDATE fila SET atendido_em=? WHERE pessoa_id=? AND atendido_em IS NULL AND motivo IN ('sinal de alerta','escreveu com os exercícios em pausa')", (base.agora(), pid))
     base.auditar(db, f'ficha {pid} liberada')
     return {'ok': True}
