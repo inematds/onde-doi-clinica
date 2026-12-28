@@ -19,7 +19,8 @@ def resumo(db):
                    'sem_noticia': (p['ultima_em'] or p['criada_em']) < sem})
     fila = linhas(db, "SELECT f.id,f.pessoa_id,f.quando,f.motivo,p.nome,p.origem FROM fila f JOIN pessoas p ON p.id=f.pessoa_id WHERE atendido_em IS NULL ORDER BY (motivo='sinal de alerta') DESC, f.id")
     al = linhas(db, "SELECT a.*,p.nome FROM alertas a JOIN pessoas p ON p.id=a.pessoa_id WHERE resolvido_em IS NULL ORDER BY CASE nivel WHEN 'vida' THEN 0 WHEN 'urgente' THEN 1 ELSE 2 END, a.id DESC")
-    return {'pessoas': ps, 'fila': fila, 'alertas': al, 'canais': {c: canais.ligado(c) for c in canais.PRECISA},
+    rec = linhas(db, 'SELECT id,quando,remetente FROM emails_recusados WHERE visto_em IS NULL ORDER BY id DESC LIMIT 50')
+    return {'emails_recusados': rec, 'pessoas': ps, 'fila': fila, 'alertas': al, 'canais': {c: canais.ligado(c) for c in canais.PRECISA},
             'rascunhos': sum(biblioteca.situacao(db, e) == 'rascunho' for e in biblioteca.rascunhos())}
 
 

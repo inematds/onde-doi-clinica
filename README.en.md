@@ -6,35 +6,35 @@
 
 ## What it is
 
-A chat website and a dashboard that let a physiotherapist follow up with people in pain between one session and the next. The person
-signs in with an email address or phone number, says where it hurts in their own words, goes through a screening for warning signs and receives
+A chat website and a dashboard for physiotherapists to follow up with people in pain between one session and the next. The person
+signs in with an email address or phone number, says where it hurts in their own words, goes through warning sign screening and receives
 animated exercises: the right way, the common mistake and what happens inside the body. Later they come back and say how it went. The dashboard
-shows pain over the days, alerts, the question queue and the whole conversation. It does not diagnose. The system's screens are in Portuguese.
+shows pain over the days, the alerts, the question queue and the whole conversation. It does not diagnose. The system's screens are in Portuguese.
 
-- **Demo (say what hurts, see the examples, no sign-up):** https://inematds.github.io/onde-doi-clinica/app/
+- **Demo (say where it hurts, see the examples, no sign-up):** https://inematds.github.io/onde-doi-clinica/app/
 - **Sample dashboard, with fictional people:** https://inematds.github.io/onde-doi-clinica/app/painel/
 - **Guide:** https://inematds.github.io/onde-doi-clinica/guia/en/
 - **Build from scratch:** [PLAYBOOK.en.md](PLAYBOOK.en.md) · **What is still missing:** [ROADMAP.en.md](ROADMAP.en.md) · **Where each exercise comes from:** [FONTES.md](FONTES.md) (in Portuguese)
 
-GitHub Pages only shows static pages. Sign-up, saved conversations and the real dashboard run on your computer or server.
+GitHub Pages only shows ready-made pages. Sign-up, saved conversations and the real dashboard run on your computer or server.
 
 ## Ask your AI
 
 ```
-Read the repository https://github.com/inematds/onde-doi-clinica (the README, FONTES.md and ROADMAP.md). I am a
+Read the repository https://github.com/inematds/onde-doi-clinica (the README, FONTES.md and ROADMAP.en.md). I am a
 physiotherapist. Explain to me in plain language what the system does, what it does not do and what I need to check
 before using it with a patient. Do not install or change anything before I say yes.
 ```
 
 ## How much it costs
 
-The guide, the demo and the kit are free. Using it on your computer has no usage charges. Creating new exercises uses the
+The guide, the demo and the kit are free. Using it on your computer has no usage fees. Creating new exercises uses the
 Claude or ChatGPT subscription you already have. To open it to patients outside the clinic, you need a server:
 check the price on the official website of whichever provider you choose.
 
-- **🧠 AI:** optional. It creates an exercise (`./clinica gerar`) or a photo (`./clinica foto`). It uses up your plan's limit; API keys in the environment are removed before the AI is called.
+- **🧠 AI:** optional. Creates an exercise (`./clinica gerar`) or a photo (`./clinica foto`). It uses up your plan's limit; API keys in the environment are removed before the AI is called.
 - **⚙️ Program, no AI:** conversation, screening, animations and dashboard.
-- **🔌 External service:** none is turned on by default. Email, Telegram and WhatsApp are optional, with your own accounts.
+- **🔌 External service:** none is switched on by default. Email, Telegram and WhatsApp are optional, with your own accounts.
 
 ## What's in the kit
 
@@ -43,15 +43,15 @@ This kit helps you follow up with people in pain between one session and the nex
 **The main pieces**
 
 - **[Chat website](web/index.html)**: sign-up with email or phone, free conversation, screening and exercises.
-- **[Physiotherapist dashboard](web/painel.js)**: alerts, queue, pain over time, plan, notes and replies, password protected.
+- **[Physiotherapist dashboard](web/painel.js)**: alerts, queue, pain over time, plan, notes and replies, protected by a password.
 - **[Library of 20 exercises](biblioteca/exercicios.json)**: 8 body regions, with three animations, GIF, photo, steps, dose and source.
 - **[Exercise creator](clinica_app/gerar.py)**: asks Claude Code or Codex for a new example and saves it as a draft.
-- **[Email, Telegram and WhatsApp connections](clinica_app/canais.py)**: off by default.
+- **[Connections to email, Telegram and WhatsApp](clinica_app/canais.py)**: switched off by default.
 
 **What comes with it**
 
-- **[Demo](app/index.html)** and **[sample dashboard](app/painel/index.html)**: they open in the browser, with no server.
-- **[Fictional people](clinica_app/exemplo.py)**: they fill the dashboard so you can explore it.
+- **[Demo](app/index.html)** and **[sample dashboard](app/painel/index.html)**: open in the browser, with no server.
+- **[Fictional people](clinica_app/exemplo.py)**: fill the dashboard so you can get to know it.
 - **[Sample draft made by AI](exemplos/rascunho-posterior-coxa.json)**: shows the format of an exercise.
 - **[Sources](FONTES.md)** (in Portuguese), **[playbook](PLAYBOOK.en.md)**, **[next steps](ROADMAP.en.md)** and **[tests](tests)**.
 
@@ -59,7 +59,7 @@ This kit helps you follow up with people in pain between one session and the nex
 
 | Project | Who it is for | How it works |
 |---|---|---|
-| [Onde Dói](https://github.com/inematds/onde-doi) | a person on their own | they say where it hurts and see the movement; nothing is stored |
+| [Onde Dói](https://github.com/inematds/onde-doi) | the person on their own | says where it hurts and sees the movement; nothing is stored |
 | [Onde Dói DR](https://github.com/inematds/onde-doi-dr) | professional and patient, no server | the plan is sent by link and the patient sends back the report |
 | [Atende Fisioterapia](https://github.com/inematds/atende-fisioterapia) | the clinic | scheduling, sessions, confirmations and prescribed exercises |
 | **Onde Dói Clínica** | physiotherapist and patient, with a server | the conversation about pain happens in the system and the record is automatic |
@@ -71,7 +71,7 @@ view, the photos, the saved conversation and the dashboard are new.
 
 ## Technical installation
 
-Requires Python 3.10 or newer, with no packages. Node 18 or newer is only needed to create exercises and for one of the tests.
+Requires Python 3.10 or newer, with no packages. Node 18 or newer is needed only to create exercises and for one of the tests.
 Tested on Linux, with Python 3.12 and Node 24, on 27/12/2026.
 
 ```bash
@@ -89,14 +89,14 @@ With Docker: `docker compose run --rm clinica python3 clinica senha` and then `d
 | `./clinica biblioteca` | lists the exercises and the status of each one |
 | `./clinica gerar "alongar atrás da coxa" --regiao joelho [--motor codex]` | asks the AI for an example; it becomes a draft |
 | `./clinica foto <id>` | creates the photo for a draft using Codex (Codex runs without folder protection; requires ffmpeg) |
-| `./clinica email` | reads new emails once, with the channel turned on |
+| `./clinica email` | reads new emails once, with the channel switched on |
 | `./clinica backup copia.db` | copies the database while the system is running (the `dados/biblioteca` folder is copied separately) |
 
 | File | What it is for |
 |---|---|
 | `clinica_app/conversa.py` | the conversation: pain → screening → score → exercises → how it went |
 | `clinica_app/regras.py` and `biblioteca/regras.json` | regions, warning signs and texts; the demo reads the same JSON through `app/regras.js` |
-| `clinica_app/biblioteca.py` | the single gate: only an exercise with a source and approved (or from the seed set) gets out |
+| `clinica_app/biblioteca.py` | the single gate: an exercise only goes out if it has a source and is approved (or is from the seed set) |
 | `clinica_app/pessoas.py` | sign-up, return code, merging and deleting records |
 | `clinica_app/contato.py` | isolated point for contact validation (phase 2) |
 | `clinica_app/painel.py`, `servidor.py`, `base.py` | dashboard, HTTP and SQLite database |
@@ -105,39 +105,39 @@ With Docker: `docker compose run --rm clinica python3 clinica senha` and then `d
 
 **Opening it to outside patients:** put an https proxy (Caddy or Nginx) in front of port 8090, set `PUBLIC_URL`
 in `.env` and configure the proxy to limit requests per address: behind it, the internal limit sees everyone as a single user.
-Do not expose port 8090 directly to the internet.
+Do not open port 8090 directly to the internet.
 
-**Turning on a channel:** copy `.env.exemplo` to `.env`, fill in the channel's lines and restart. Email needs a scheduled
+**Switching on a channel:** copy `.env.exemplo` to `.env`, fill in the lines for the channel and restart. Email needs a scheduled
 task that runs `./clinica email`; Telegram and WhatsApp arrive by webhook. All three were tested **only with local simulation**.
-For email, `EMAIL_AUTENTICADOR` is mandatory: a message without your provider's `dmarc=pass` is ignored, because the sender is easy to
-forge. Email and Telegram send the photo and the GIF; WhatsApp sends the photo with the steps.
+For email, `EMAIL_AUTENTICADOR` is mandatory: a message without your provider's `dmarc=pass` does not go into any record, stays
+unread in the inbox and becomes a notice on the dashboard. This checks the domain, not the person who wrote it; and nothing has been tested with a real mailbox. Email and Telegram send the photo and the GIF; WhatsApp sends the photo with the steps.
 
 **Tests:** screening in every region and at any stage, drafts blocked on all channels, history that does not open with the
 contact alone, dashboard password, email with photo and GIF, simulated Telegram and WhatsApp, and the demo reading the sentence the same way the server does.
-In the browser: `node tests/navegador.mjs` (requires Playwright) goes through the whole flow and shuts down the server at the end.
+In the browser: `node tests/navegador.mjs` (requires Playwright) goes through the whole path and closes the server at the end.
 
 ## The process, from start to finish
 
-1. 🧠 Install, create the password and review the library in the dashboard, taking out of use whatever you do not want. `./clinica senha` · `./clinica abrir`
+1. 🧠 Install, create the password and check the library on the dashboard, taking out of use whatever you do not want. `./clinica senha` · `./clinica abrir`
 2. ⚙️ The person signs up at `/`, accepts the notice and keeps the code.
 3. ⚙️ They describe the pain; the system runs the screening. A warning sign pauses the exercises and goes to the top of the dashboard.
 4. ⚙️ With no alert, it asks for the pain level from 0 to 10 and sends two approved exercises.
 5. ⚙️ The person comes back and says how it went; the score goes into the chart.
-6. 🧠 The physiotherapist checks `/painel`: resolves alerts, answers the queue, adjusts the plan.
+6. 🧠 The physiotherapist looks at `/painel`: resolves alerts, answers the queue, adjusts the plan.
 7. 🤖 Missing an exercise: `./clinica gerar "…" --regiao …` → draft.
-8. 🧠 Read the source, watch the animations and approve it in the dashboard. Only then does it reach the patient.
-9. ⚙️ Save a copy: `./clinica backup copia.db`.
+8. 🧠 Read the source, watch the animations and approve it on the dashboard. Only then does it reach the patient.
+9. ⚙️ Keep a copy: `./clinica backup copia.db`.
 
-For those working on the code: if you changed a pose → `node desenho/gerar.js` and `node desenho/gif.js`; if you changed a rule or example → `python3 ferramentas/exporta-exemplo.py`; then run the tests, commit and push (Pages publishes on its own).
+For those working on the code: changed a pose → `node desenho/gerar.js` and `node desenho/gif.js`; changed a rule or an example → `python3 ferramentas/exporta-exemplo.py`; then run the tests, commit and push (Pages publishes on its own).
 
 ## Limitations
 
 - No physiotherapist has reviewed the library, and no real patient has used the system so far.
-- Clearing an alert makes the conversation redo the screening; what the physiotherapist sends from the dashboard goes out immediately.
-- The screening looks for known words. A sentence written differently may get through; that is why the list of signs is always shown.
+- Clearing an alert makes the conversation redo the screening; whatever the physiotherapist sends from the dashboard goes out immediately.
+- The screening looks for known words. A sentence written another way may slip through; that is why the list of signs is always shown.
 - Email addresses and phone numbers are not confirmed ([phase 2](ROADMAP.en.md)). Someone who types another person's contact does not see that person's conversation.
-- The alert appears in the dashboard; nobody gets a notification on their phone.
+- The alert appears on the dashboard; nobody gets a notification on their phone.
 - The database is not encrypted. Protect the computer and the backup copy.
 - Your profession's rules on remote care and record keeping apply just the same.
 
-MIT License.
+MIT licence.

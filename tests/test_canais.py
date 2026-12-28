@@ -71,7 +71,10 @@ class Email(Caso):
         self.assertEqual(canais.buscar_emails(self.db, Falso()), 1)
         self.assertEqual(Falso.vistas, [b'1'])
         for falso in (b'', b'Authentication-Results: outro.invalid; dmarc=pass\r\n', b'Authentication-Results: mx.exemplo.invalid; dmarc=fail\r\nAuthentication-Results: mx.exemplo.invalid; dmarc=pass\r\n'):
-            self.assertIsNone(canais.receber_email(self.db, falso + eml('oi', 'z')))  # remetente sem o carimbo do provedor
+            self.assertEqual(canais.receber_email(self.db, falso + eml('oi', 'z')), canais.RECUSADO)  # remetente sem o carimbo do provedor
+        self.assertEqual([e['remetente'] for e in painel.resumo(self.db)['emails_recusados']], ['bia@exemplo.invalid'])
+        Falso.fetch = lambda *a: ('OK', [(b'1', eml('encaminhada', 'y'))])
+        self.assertEqual((canais.buscar_emails(self.db, Falso()), Falso.vistas), (0, [b'1']))  # recusada continua não lida
         self.assertTrue(self.saidas()[-1]['status'].startswith('falhou'))  # servidor fora: fica registrado, não some
 
 

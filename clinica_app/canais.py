@@ -138,9 +138,12 @@ def corta_citacao(t):
     return '\n'.join(fora).strip()
 
 
+RECUSADO = 'recusado'
+
+
 def remetente_confere(m):
     """O remetente de um e-mail é fácil de falsificar. Só vale o carimbo do SEU provedor (EMAIL_AUTENTICADOR), que é o primeiro cabeçalho
-    Authentication-Results, com dmarc=pass."""
+    Authentication-Results, com dmarc=pass. Isso confere o DOMÍNIO de quem mandou, não a pessoa."""
     quem, _, resto = str((m.get_all('Authentication-Results') or [''])[0]).partition(';')
     return quem.split()[:1] == [V('EMAIL_AUTENTICADOR')] and re.search(r'\bdmarc=pass\b', resto, re.I) is not None
 
@@ -148,7 +151,10 @@ def remetente_confere(m):
 def receber_email(db, bruto):
     m = message_from_bytes(bruto, policy=policy.default)
     if ligado('email') and not remetente_confere(m):
-        return None
+        # não entra em ficha nenhuma; o painel avisa e a mensagem continua não lida na caixa, para alguém conferir
+        if nova(db, 'email-recusado', m.get('Message-ID') or base.digere(bruto.decode('utf-8', 'replace'))):
+            db.execute('INSERT INTO emails_recusados(quando,remetente) VALUES (?,?)', (base.agora(), parseaddr(str(m.get('From', '')))[1][:200] or 'sem remetente'))
+        return RECUSADO
     nome, de = parseaddr(str(m.get('From', '')))
     de = de.lower()
     auto = str(m.get('Auto-Submitted', 'no')).lower() != 'no' or m.get('List-Id') or str(m.get('Precedence', '')).lower() in ('bulk', 'list', 'junk')
@@ -183,8 +189,10 @@ def buscar_emails(db, imap=None):
         for i in (d[0] or b'').split()[:50]:
             _, msg = imap.fetch(i, '(BODY.PEEK[])')
             with db:
-                n += receber_email(db, msg[0][1]) is not None
-            imap.store(i, '+FLAGS', '\\Seen')
+                r = receber_email(db, msg[0][1])
+            if r != RECUSADO:
+                n += r is not None
+                imap.store(i, '+FLAGS', '\\Seen')
     finally:
         imap.logout()
     return n

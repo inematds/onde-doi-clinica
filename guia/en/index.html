@@ -665,33 +665,33 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 <article class="parte" id="parte-3" aria-labelledby="p3h">
 <div class="p-topo"><div>
-<h3 class="p-tit" id="p3h">How do you keep track without calling each one?</h3>
-<p class="resposta">Everything the person writes goes into their record: chat, exercises sent, pain scores, and whether they did them. The dashboard opens with <b>who needs you today</b>.</p>
-</div><figure><img alt="Screen with a pain line going down and an alert bell lit up" height="505" loading="lazy" src="../assets/parte-3.jpg" width="900"></figure></div>
+<h3 class="p-tit" id="p3h">How do you keep track without calling everyone?</h3>
+<p class="resposta">Everything the person writes goes into their file: the chat, exercises sent, pain scores, and whether they did them. The dashboard opens with <b>who needs you today</b>.</p>
+</div><figure><img alt="Screen with a pain line going down and a lit alert bell" height="505" loading="lazy" src="../assets/parte-3.jpg" width="900"></figure></div>
 <div class="lab">
 <h4>Pick the patient's message and see where it shows up</h4>
-<div class="ops" data-grupo role="group" aria-label="Patient's message"><button type="button" data-ver="a">“did it, pain 3”</button><button type="button" data-ver="b">“pain 9”</button><button type="button" data-ver="c">“can I do it at night?”</button></div>
+<div class="ops" data-grupo role="group" aria-label="Patient's message"><button type="button" data-ver="a">“done, pain 3”</button><button type="button" data-ver="b">“pain 9”</button><button type="button" data-ver="c">“can I do it at night?”</button></div>
 <div aria-live="polite">
-<div class="cx" data-caso="a"><h5>It becomes a point on the chart</h5><p>The score goes into the pain line and counts as a day done. No one has to write it down.</p></div>
-<div class="cx" data-caso="b"><h5>It raises an alert and pauses the exercises</h5><p>Pain of 8 or more, or pain that rises 3 points, pauses them and notifies you. These are this kit's limits, not a clinical guideline, and you can change them.</p></div>
-<div class="cx" data-caso="c"><h5>It goes to the service queue</h5><p>The system doesn't answer clinical questions. It saves the question, and you reply from the dashboard.</p></div>
+<div class="cx" data-caso="a"><h5>It becomes a point on the chart</h5><p>The score goes on the pain line and counts as a day done. No one has to write it down.</p></div>
+<div class="cx" data-caso="b"><h5>It raises an alert and pauses the exercises</h5><p>Pain of 8 or higher, or a 3-point jump, pauses and alerts you. These are this kit's limits, not a clinical guideline, and you can change them.</p></div>
+<div class="cx" data-caso="c"><h5>It goes into the reply queue</h5><p>The system doesn't answer clinical questions. It saves the question, and you reply from the dashboard.</p></div>
 </div>
 </div>
 <div class="faca-cab"><p class="kicker">How to do it</p>
 <h4 class="faca-t">A day of follow-up on the dashboard</h4></div>
 <ol class="faz">
-<li><div><h5>You</h5><p>Open the <a href="https://inematds.github.io/onde-doi-clinica/app/painel/">sample dashboard</a> and tap “Abrir ficha” on the first alert.</p></div><div><h5>What you see</h5><p>The chat, the pain chart, the plan, and the notes for a made-up person.</p></div><div><h5>If something goes wrong</h5><p>The buttons tell you that nothing is saved there. In the installed kit, they work.</p></div></li>
-<li><div><h5>In the installed kit</h5><p>Log in with your password, write your clinical decision on the alert, and choose whether to release the exercises.</p></div><div><h5>What you see</h5><p>“Alerta resolvido e registrado.” From then on, the chat runs the screening again before sending any exercise.</p></div><div><h5>If something goes wrong</h5><p>Without a written clinical decision, the alert won't close. That's on purpose: there's always a record.</p></div></li>
+<li><div><h5>You</h5><p>Open the <a href="https://inematds.github.io/onde-doi-clinica/app/painel/">sample dashboard</a> and tap “Abrir ficha” on the first alert.</p></div><div><h5>What you see</h5><p>The chat, pain chart, plan, and notes for a made-up person.</p></div><div><h5>If something goes wrong</h5><p>The buttons tell you nothing is saved there. In the installed kit, they work.</p></div></li>
+<li><div><h5>In the installed kit</h5><p>Sign in with your password, write your clinical decision on the alert, and choose whether to unlock the exercises.</p></div><div><h5>What you see</h5><p>“Alerta resolvido e registrado.” From then on, the chat runs the screening again before sending any exercise.</p></div><div><h5>If something goes wrong</h5><p>Without a written decision, the alert won't close. That's on purpose: there's always a record.</p></div></li>
 </ol>
 <div class="quiz"><h4>Check that it's clear</h4>
-<p>You resolved Célia's alert and released the exercises. What happens with her next message?</p>
-<div class="ops"><button type="button" data-q="ok|Right. Releasing them doesn't skip the question about warning signs. Only what you send yourself from the dashboard goes right away.">The system runs the screening again before sending any exercise</button><button type="button" data-q="No. First it asks about the warning signs again.">The system immediately sends the exercises that were left</button><button type="button" data-q="No. The chat continues in the same place and shows up on the dashboard.">The message goes straight to the clinic's email</button></div>
+<p>You resolved Célia's alert and unlocked the exercises. What happens with her next message?</p>
+<div class="ops"><button type="button" data-q="ok|Right. Unlocking doesn't skip the warning sign question. Only what you send yourself from the dashboard goes out right away.">The system runs the screening again before sending any exercise</button><button type="button" data-q="No. First it asks about the warning signs again.">The system immediately sends the exercises that were left</button><button type="button" data-q="No. The chat stays in the same place and shows up on the dashboard.">The message goes straight to the clinic's email</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Dig deeper</h4>
-<details><summary>Can it work through email, Telegram, and WhatsApp?</summary><p>The kit comes with all three ready to turn on, but they're off. They were tested with simulations, not with real accounts. Turning them on takes your own accounts and a server with a secure address. With email, the system ignores any message your provider hasn't confirmed came from that sender. The website chat already works.</p></details>
-<details><summary>Can I build a plan for each person?</summary><p>Yes. With a plan, the system only sends what you chose. Without a plan, it uses the exercises for the area that hurts.</p></details>
+<details><summary>Can I get messages by email, Telegram, and WhatsApp?</summary><p>The kit comes with all three ready to turn on, but they're off. They were tested with simulations, not real accounts. Turning them on takes your own accounts and a server with a secure address. For email, a message only gets in if your provider has confirmed its domain. That doesn't prove who wrote it: check with the person before deciding anything that way. Whatever doesn't get in shows up as a notice on the dashboard. The website chat already works.</p></details>
+<details><summary>Can I build a plan for each person?</summary><p>Yes. With a plan, the system only sends what you chose. Without one, it uses the exercises for the painful area.</p></details>
 </div>
-<p class="analogia"><b>Like in everyday life:</b> a clinic clipboard that fills itself out and always keeps the urgent sheet on top.</p>
+<p class="analogia"><b>Like in everyday life:</b> a clinic clipboard that fills itself in and always keeps the urgent page on top.</p>
 <p class="guarde"><span>Remember this</span> You check the alert first, then the queue, then everything else.</p>
 </article>
 

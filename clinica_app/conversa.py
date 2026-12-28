@@ -200,6 +200,10 @@ def _triagem(db, p, texto, lido, limpo):
 def _acompanhar(db, p, texto, lido, limpo):
     pid = p['id']
     dor, fez = regras.nota_dor(texto, True), regras.fez(texto)
+    if regras.piorou(texto):
+        if dor is not None or fez is not None:
+            registrar_dor(db, p, dor, fez)
+        return _pausa_por_dor(db, pid, 'a pessoa disse que piorou' + (f', dor {dor} de 10' if dor is not None else ''))
     novas = [r for r in lido['regioes'] if r != p['regiao']]
     if novas and p['regiao'] not in lido['regioes'] and dor is None:
         return _comecar(db, p, novas)
@@ -215,9 +219,6 @@ def _acompanhar(db, p, texto, lido, limpo):
         return ('Boa! ' if fez else 'Tudo bem, anotei. ') + 'E a dor agora, de 0 a 10?', []
     if any(w in limpo for w in (' dor ', ' nota ')) and any(c.isdigit() for c in limpo):
         return 'Não quero anotar errado. Me diga um número só: de 0 a 10, quanto dói agora?', []
-    if any(w in limpo for w in (' piorou ', ' pior ', ' doendo mais ', ' doi mais ', ' aumentou ')):
-        para_fila(db, pid, 'disse que piorou')
-        return 'Então pare os movimentos por enquanto. Avisei o fisioterapeuta no painel. De 0 a 10, quanto dói agora?', []
     if any(w in limpo for w in (' outro ', ' outros ', ' mais exercicio', ' de novo ', ' exercicio', ' movimento', ' alongamento')):
         return _exercicios(db, p, p['regiao'], 'Aqui vai.')
     if lido['regioes']:

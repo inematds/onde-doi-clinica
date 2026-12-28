@@ -110,6 +110,9 @@ def do_painel(db, metodo, rota, b):
     if m:
         db.execute('UPDATE fila SET atendido_em=? WHERE id=?', (base.agora(), int(m[1])))
         return {'ok': True}
+    if rota == '/api/painel/emails-vistos':
+        db.execute('UPDATE emails_recusados SET visto_em=? WHERE visto_em IS NULL', (base.agora(),))
+        return {'ok': True}
     m = re.fullmatch(r'/api/painel/biblioteca/([a-z0-9-]+)', rota)
     if m:
         return {'situacao': biblioteca.decidir(db, m[1], b.get('veredito'), b.get('por') if isinstance(b.get('por'), str) else '')}

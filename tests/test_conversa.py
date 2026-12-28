@@ -76,12 +76,16 @@ class Conversa(Caso):
         pid, _ = self.pessoa('c@exemplo.invalid')
         self.assertIn('um número só', self.fala(pid, 'dói o joelho', 'não', '3', 'dor 2, às vezes 9')['texto'])
 
-    def test_piorou_manda_parar(self):
-        pid, _ = self.pessoa()
-        r = self.fala(pid, 'dói o joelho', 'não', '3', 'piorou depois do exercício')
-        self.assertIn('pare os movimentos', r['texto'])
-        self.assertEqual(r['exercicios'], [])
-        self.assertEqual(painel.resumo(self.db)['fila'][0]['motivo'], 'disse que piorou')
+    def test_piorou_pausa_de_verdade(self):
+        for i, t in enumerate(('piorou depois do exercício', 'fiz e está doendo mais', 'piorou, dor 5', 'não fiz, piorou')):
+            pid, _ = self.pessoa(f'q{i}@exemplo.invalid')
+            r = self.fala(pid, 'dói o joelho', 'não', '3', t)
+            self.assertIn('não fazer os movimentos', r['texto'], t)
+            for depois in ('outro exercício', 'me manda de novo', 'dói o joelho'):
+                self.assertEqual(self.fala(pid, depois)['exercicios'], [], t)
+        pid, _ = self.pessoa('z@exemplo.invalid')
+        self.fala(pid, 'dói o joelho', 'não', '3', 'não piorou, dor 3')
+        self.assertEqual(pessoas.por_id(self.db, pid)['situacao'], 'ativa')
 
     def test_plano_do_fisio_vence(self):
         pid, _ = self.pessoa()

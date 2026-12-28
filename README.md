@@ -109,8 +109,8 @@ Não abra a porta 8090 direto para a internet.
 
 **Ligar um canal:** copie `.env.exemplo` para `.env`, preencha as linhas do canal e reinicie. O e-mail precisa de uma tarefa
 agendada que rode `./clinica email`; Telegram e WhatsApp chegam por webhook. Os três foram testados **só com simulação local**.
-No e-mail, `EMAIL_AUTENTICADOR` é obrigatório: mensagem sem o `dmarc=pass` do seu provedor é ignorada, porque remetente é fácil de
-falsificar. No e-mail e no Telegram vão a foto e o GIF; no WhatsApp, a foto com os passos.
+No e-mail, `EMAIL_AUTENTICADOR` é obrigatório: mensagem sem o `dmarc=pass` do seu provedor não entra em ficha nenhuma, fica não
+lida na caixa e vira aviso no painel. Isso confere o domínio, não a pessoa que escreveu; e nada foi testado com uma caixa real. No e-mail e no Telegram vão a foto e o GIF; no WhatsApp, a foto com os passos.
 
 **Testes:** triagem em toda região e em qualquer etapa, rascunho barrado em todos os canais, histórico que não abre só com o
 contato, senha do painel, e-mail com foto e GIF, Telegram e WhatsApp simulados, e a demo lendo a frase igual ao servidor.

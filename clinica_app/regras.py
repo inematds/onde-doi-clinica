@@ -110,11 +110,12 @@ def sim_ou_nao(texto):
 
 def nota_dor(texto, esperando=False):
     """Nota de 0 a 10, a de AGORA. Fora da pergunta da nota, só vale com "dor", "nota" ou "/10" por perto.
-    Duas notas na mesma frase: vale a que vem depois de "para" ou "agora"; sem isso, None (pergunta de novo)."""
+    Duas notas na mesma frase: só vale em "de X para Y" ou "agora Y"; sem isso, None (pergunta de novo)."""
     t = sem_acento(texto)
     t = re.sub(r'\b(10|\d)\s*(?:/|de|em)\s*10\b', r'nota \1', t)
     t = re.sub(r'\b\d+\s*(dias?|semanas?|mes(es)?|anos?|vezes|x|horas?|h|min(utos)?|series?|segundos?|repeticoes|exercicios?|movimentos?)\b(\s+de\s+\d+)?', ' ', t)
-    m = re.search(r'(?:\b(?:para|pra)\b|\bagora\b|\bhoje\b)[^\d\n]{0,18}(?<![\d,.])(10|\d)(?![\d]|[,.]\d)', t)
+    m = (re.search(r'(?<![\d,.])(?:10|\d)\s+(?:para|pra)\s+(?:a\s+|o\s+)?(10|\d)(?!\d|[,.]\d)', t)
+         or re.search(r'\bagora,?\s+(?:(?:a|e|esta|ta|dor|nota|em|de|deu)\s+){0,4}(10|\d)(?!\d|[,.]\d)', t))
     perto = re.search(r'\b(dor|nota|doi|doendo)\b', t)
     if m and (esperando or perto):
         return int(m[1])
@@ -131,6 +132,11 @@ def nota_dor(texto, esperando=False):
         return None
     p = [w for w in limpa(t).split() if w in NUMEROS and (w != 'um' or len(t.split()) == 1)]
     return NUMEROS[p[0]] if len(set(p)) == 1 else None
+
+
+def piorou(texto):
+    t = ' ' + limpa(texto) + ' '
+    return bool(re.search(r' (piorou|piorando|piora|doendo mais|doi mais|aumentou|mais forte) ', t)) and not re.search(r' (nao|nem|nunca|sem) ((esta|ta|to|estou|ficou|me|a dor|teve) )?(piorou|piorando|piora|doendo mais|doi mais|aumentou|mais forte) ', t)
 
 
 def fez(texto):

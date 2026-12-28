@@ -46,7 +46,7 @@ class Regras(unittest.TestCase):
             self.assertIsNone(regras.sim_ou_nao(t), t)
 
     def test_nota(self):
-        for t, n in {'7': 7, 'dor 4': 4, '8/10': 8, '8 de 10': 8, 'fiz 2 vezes, dor 3': 3, 'nota dez': 10, 'está em 5': 5, 'fiz por 3 dias': None, '15': None, 'uns 6': 6, 'zero': 0, '3,5': None, 'sem dor': 0, 'nenhuma dor': 0, 'a dor foi de 2 para 9': 9, 'era 8, agora 3': 3, 'entre 6 e 7': None, 'dor 2, às vezes 9': None, 'fiz 3 séries de 10, dor 4': 4, 'fiz os 2 exercícios, dor 3': 3}.items():
+        for t, n in {'7': 7, 'dor 4': 4, '8/10': 8, '8 de 10': 8, 'fiz 2 vezes, dor 3': 3, 'nota dez': 10, 'está em 5': 5, 'fiz por 3 dias': None, '15': None, 'uns 6': 6, 'zero': 0, '3,5': None, 'sem dor': 0, 'nenhuma dor': 0, 'a dor foi de 2 para 9': 9, 'era 8, agora 3': 3, 'dor 9, hoje fiz 2': None, 'dor 9, agora fiz 2': None, 'agora a dor está em 6, antes era 2': 6, 'dor 9, vou para 2 lugares': None, 'dor 3 nas 2 pernas': None, 'hoje dor 4': 4, 'passou de 7 pra 4': 4, 'entre 6 e 7': None, 'dor 2, às vezes 9': None, 'fiz 3 séries de 10, dor 4': 4, 'fiz os 2 exercícios, dor 3': 3}.items():
             self.assertEqual(regras.nota_dor(t, True), n, t)
 
     def test_toda_regiao_tem_triagem_e_fonte(self):
