@@ -1,0 +1,140 @@
+# Onde Dói Clínica
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+
+[![Onde Dói Clínica](guia/assets/banner-es.jpg)](https://inematds.github.io/onde-doi-clinica/guia/es/)
+
+## Qué es
+
+Un sitio de conversación y un panel para que el fisioterapeuta acompañe a quien tiene dolor entre una sesión y otra. La persona
+entra con correo electrónico o teléfono, cuenta dónde le duele con sus propias palabras, pasa por el triaje de señales de alerta y recibe
+ejercicios animados: la forma correcta, el error común y lo que ocurre por dentro. Después vuelve y cuenta cómo le fue. El panel
+muestra el dolor a lo largo de los días, las alertas, la fila de dudas y la conversación completa. No hace diagnósticos. Las pantallas del sistema están en portugués.
+
+- **Demostración (di cuál es tu dolor y mira los ejemplos, sin registro):** https://inematds.github.io/onde-doi-clinica/app/
+- **Panel de ejemplo, con personas ficticias:** https://inematds.github.io/onde-doi-clinica/app/painel/
+- **Guía:** https://inematds.github.io/onde-doi-clinica/guia/es/
+- **Construir desde cero:** [PLAYBOOK.es.md](PLAYBOOK.es.md) · **Lo que falta:** [ROADMAP.es.md](ROADMAP.es.md) · **De dónde viene cada ejercicio:** [FONTES.md](FONTES.md) (en portugués)
+
+GitHub Pages solo muestra páginas ya listas. El registro, la conversación guardada y el panel real funcionan en tu computadora o servidor.
+
+## Pídeselo a tu IA
+
+```
+Lee el repositorio https://github.com/inematds/onde-doi-clinica (el README, el FONTES.md y el ROADMAP.md). Soy
+fisioterapeuta. Explícame en lenguaje sencillo qué hace el sistema, qué no hace y qué necesito revisar
+antes de usarlo con pacientes. No instales ni cambies nada antes de que yo diga que sí.
+```
+
+## Cuánto cuesta
+
+La guía, la demostración y el kit son gratis. Usarlo en tu computadora no tiene cobro por uso. Crear ejercicios nuevos usa la
+suscripción de Claude o de ChatGPT que ya tienes. Para abrirlo a pacientes fuera de la clínica, necesitas un servidor:
+consulta el precio en el sitio oficial del proveedor que vayas a contratar.
+
+- **🧠 IA:** opcional. Crea un ejercicio (`./clinica gerar`) o una foto (`./clinica foto`). Consume el límite de tu plan; las claves de API del entorno se quitan antes de llamar a la IA.
+- **⚙️ Programa, sin IA:** conversación, triaje, animaciones y panel.
+- **🔌 Servicio externo:** ninguno viene activado. Correo electrónico, Telegram y WhatsApp son opcionales, con tus cuentas.
+
+## Qué incluye el kit
+
+Este kit sirve para acompañar a quien tiene dolor entre una sesión y otra. Para eso, recibes:
+
+**Las piezas principales**
+
+- **[Sitio de conversación](web/index.html)**: registro con correo electrónico o teléfono, conversación libre, triaje y ejercicios.
+- **[Panel del fisioterapeuta](web/painel.js)**: alertas, fila, evolución del dolor, plan, anotaciones y respuesta, con contraseña.
+- **[Biblioteca de 20 ejercicios](biblioteca/exercicios.json)**: 8 regiones del cuerpo, con tres animaciones, GIF, foto, pasos, dosis y fuente.
+- **[Creador de ejercicios](clinica_app/gerar.py)**: pide un ejemplo nuevo a Claude Code o a Codex y lo guarda como borrador.
+- **[Conexiones con correo electrónico, Telegram y WhatsApp](clinica_app/canais.py)**: desactivadas de forma predeterminada.
+
+**Lo que viene incluido**
+
+- **[Demostración](app/index.html)** y **[panel de ejemplo](app/painel/index.html)**: se abren en el navegador, sin servidor.
+- **[Personas ficticias](clinica_app/exemplo.py)**: llenan el panel para que lo conozcas.
+- **[Ejemplo de borrador hecho por la IA](exemplos/rascunho-posterior-coxa.json)**: muestra el formato de un ejercicio.
+- **[Fuentes](FONTES.md)** (en portugués), **[playbook](PLAYBOOK.es.md)**, **[próximos pasos](ROADMAP.es.md)** y **[pruebas](tests)**.
+
+## En qué se diferencia de los proyectos hermanos
+
+| Proyecto | Para quién | Cómo funciona |
+|---|---|---|
+| [Onde Dói](https://github.com/inematds/onde-doi) | la persona por su cuenta | dice dónde le duele y ve el movimiento; no se guarda nada |
+| [Onde Dói DR](https://github.com/inematds/onde-doi-dr) | profesional y paciente, sin servidor | el plan se envía por enlace y el paciente manda el informe |
+| [Atende Fisioterapia](https://github.com/inematds/atende-fisioterapia) | la clínica | agenda, sesiones, confirmaciones y ejercicios prescritos |
+| **Onde Dói Clínica** | fisioterapeuta y paciente, con servidor | la conversación sobre el dolor ocurre en el sistema y el registro es automático |
+
+El catálogo y el motor de dibujo comenzaron en Onde Dói; los 4 ejercicios del NHS Royal Berkshire, el error común, la vista por
+dentro, las fotos, la conversación guardada y el panel son nuevos.
+
+---
+
+## Instalación técnica
+
+Necesita Python 3.10 o más reciente, sin ningún paquete. Node 18 o más reciente solo para crear ejercicios y para una de las pruebas.
+Probado en Linux, con Python 3.12 y Node 24, el 27/12/2026.
+
+```bash
+git clone https://github.com/inematds/onde-doi-clinica && cd onde-doi-clinica
+python3 -m unittest discover -s tests   # 47 testes
+./clinica senha                         # cria a senha do painel (10 letras ou mais)
+./clinica exemplo                       # opcional: pessoas fictícias no painel
+./clinica abrir                         # site em http://localhost:8090/ e painel em /painel
+```
+
+Con Docker: `docker compose run --rm clinica python3 clinica senha` y después `docker compose up -d --build`. El puerto se abre solo en `127.0.0.1`.
+
+| Comando | Qué hace |
+|---|---|
+| `./clinica biblioteca` | lista los ejercicios y el estado de cada uno |
+| `./clinica gerar "alongar atrás da coxa" --regiao joelho [--motor codex]` | pide un ejemplo a la IA; queda como borrador |
+| `./clinica foto <id>` | crea la foto de un borrador con Codex (Codex se ejecuta sin la protección de carpetas; necesita ffmpeg) |
+| `./clinica email` | lee una vez los correos nuevos, con el canal activado |
+| `./clinica backup copia.db` | copia la base de datos con el sistema en funcionamiento (la carpeta `dados/biblioteca` se copia aparte) |
+
+| Archivo | Para qué sirve |
+|---|---|
+| `clinica_app/conversa.py` | la conversación: dolor → triaje → puntaje → ejercicios → cómo le fue |
+| `clinica_app/regras.py` y `biblioteca/regras.json` | regiones, señales de alerta y textos; la demo lee el mismo JSON mediante `app/regras.js` |
+| `clinica_app/biblioteca.py` | la única puerta de salida: solo sale un ejercicio con fuente y aprobado (o de la semilla) |
+| `clinica_app/pessoas.py` | registro, código de regreso, unir y borrar fichas |
+| `clinica_app/contato.py` | punto aislado de la validación de contacto (fase 2) |
+| `clinica_app/painel.py`, `servidor.py`, `base.py` | panel, HTTP y base de datos SQLite |
+| `desenho/motor.js`, `gerar.js`, `gif.js` | convierten las poses en SVG animado y GIF |
+| `dados/` | base de datos y borradores; queda fuera de Git |
+
+**Abrirlo a pacientes externos:** pon un proxy con https (Caddy o Nginx) delante del puerto 8090, define `PUBLIC_URL`
+en el `.env` y configura en el proxy un límite de solicitudes por dirección: detrás de él, el límite interno ve a todo el mundo como uno solo.
+No abras el puerto 8090 directamente a internet.
+
+**Activar un canal:** copia `.env.exemplo` a `.env`, completa las líneas del canal y reinicia. El correo electrónico necesita una tarea
+programada que ejecute `./clinica email`; Telegram y WhatsApp llegan por webhook. Los tres se probaron **solo con simulación local**.
+
+**Pruebas:** triaje en todas las regiones y en cualquier etapa, borrador bloqueado en todos los canales, historial que no se abre solo con el
+contacto, contraseña del panel, correo electrónico con foto y GIF, Telegram y WhatsApp simulados, y la demo interpretando la frase igual que el servidor.
+En el navegador: `node tests/navegador.mjs` (necesita Playwright) hace el recorrido completo y cierra el servidor al final.
+
+## El proceso, de principio a fin
+
+1. 🧠 Instalar, crear la contraseña y revisar la biblioteca en el panel, dejando fuera de uso lo que no quieras. `./clinica senha` · `./clinica abrir`
+2. ⚙️ La persona se registra en `/`, acepta el aviso y guarda el código.
+3. ⚙️ Cuenta su dolor; el sistema hace el triaje. Una señal de alerta pausa los ejercicios y pasa al principio del panel.
+4. ⚙️ Sin alerta, pregunta el dolor de 0 a 10 y envía dos ejercicios aprobados.
+5. ⚙️ La persona vuelve y cuenta cómo le fue; el puntaje entra en el gráfico.
+6. 🧠 El fisioterapeuta mira `/painel`: resuelve alertas, responde la fila y ajusta el plan.
+7. 🤖 Si falta un ejercicio: `./clinica gerar "…" --regiao …` → borrador.
+8. 🧠 Leer la fuente, ver las animaciones y aprobar en el panel. Solo entonces llega al paciente.
+9. ⚙️ Guardar una copia: `./clinica backup copia.db`.
+
+Para quien modifica el código: si cambió una pose → `node desenho/gerar.js` y `node desenho/gif.js`; si cambió una regla o un ejemplo → `python3 ferramentas/exporta-exemplo.py`; después las pruebas, commit y push (Pages publica solo).
+
+## Límites
+
+- Ningún fisioterapeuta ha revisado la biblioteca, y ningún paciente real ha usado el sistema hasta ahora.
+- El triaje busca palabras conocidas. Una frase escrita de otra forma puede pasar; por eso la lista de señales se muestra siempre.
+- El correo electrónico y el teléfono no se confirman ([fase 2](ROADMAP.es.md)). Quien escribe el contacto de otra persona no ve su conversación.
+- La alerta aparece en el panel; nadie recibe un aviso en el celular.
+- La base de datos no está cifrada. Protege la computadora y la copia de seguridad.
+- Las reglas de tu profesión sobre atención a distancia y registro se aplican igual.
+
+Licencia MIT.
