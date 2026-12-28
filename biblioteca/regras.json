@@ -1,0 +1,586 @@
+{
+ "versao": 1,
+ "alertaGeral": [
+  "Dor no peito, falta de ar ou dor que vai para o braço ou o queixo",
+  "Queda, batida ou acidente antes da dor começar",
+  "Febre ou mal-estar junto com a dor"
+ ],
+ "regioes": [
+  {
+   "id": "pescoco",
+   "nome": "Pescoço",
+   "busca": [
+    "pescoco",
+    "nuca",
+    "cervical",
+    "torcicolo",
+    "cangote"
+   ],
+   "alerta": [
+    "Formigamento, dormência ou fraqueza no braço ou na mão",
+    "Braço frio",
+    "Dor que não passa há semanas"
+   ],
+   "fonteAlerta": "https://www.nhs.uk/conditions/neck-pain/",
+   "urgente": []
+  },
+  {
+   "id": "ombro",
+   "nome": "Ombro",
+   "busca": [
+    "ombro",
+    "ombros"
+   ],
+   "alerta": [
+    "Dor súbita ou muito forte, ou não consegue mexer o braço",
+    "Ombro deformado, muito inchado, quente ou frio",
+    "Formigamento que não passa ou perda de sensibilidade",
+    "Dor forte nos dois ombros"
+   ],
+   "fonteAlerta": "https://www.nhs.uk/conditions/shoulder-pain/",
+   "urgente": [
+    0
+   ]
+  },
+  {
+   "id": "costas",
+   "nome": "Costas (parte de cima)",
+   "busca": [
+    "costas em cima",
+    "parte de cima das costas",
+    "entre os ombros",
+    "escapula",
+    "omoplata",
+    "toracica",
+    "costas altas"
+   ],
+   "alerta": [
+    "Dor entre os ombros que é nova ou piora: peça avaliação antes",
+    "Dor pior à noite ou ao tossir",
+    "Perda de peso sem explicação, caroço ou deformidade"
+   ],
+   "fonteAlerta": "https://www.nhs.uk/conditions/back-pain/",
+   "urgente": []
+  },
+  {
+   "id": "lombar",
+   "nome": "Lombar (parte de baixo das costas)",
+   "busca": [
+    "lombar",
+    "parte de baixo das costas",
+    "costas embaixo",
+    "cintura",
+    "coluna baixa"
+   ],
+   "alerta": [
+    "Dormência na região genital ou do ânus",
+    "Mudança para urinar, evacuar ou na função sexual",
+    "Fraqueza ou dormência nas duas pernas",
+    "Dor muito forte, súbita ou piorando rápido"
+   ],
+   "fonteAlerta": "https://www.nhs.uk/conditions/back-pain/",
+   "urgente": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "quadril",
+   "nome": "Quadril e glúteo (e dor que desce pela perna)",
+   "busca": [
+    "quadril",
+    "gluteo",
+    "nadega",
+    "bunda",
+    "ciatico",
+    "ciatica",
+    "nervo",
+    "virilha",
+    "bacia",
+    "cadeiras",
+    "dor que desce"
+   ],
+   "alerta": [
+    "Dor ou dormência nas duas pernas, ou fraqueza na perna",
+    "Dormência na região genital ou mudança para urinar ou evacuar",
+    "Não consegue apoiar a perna",
+    "Quadril quente, inchado ou com a pele mudando de cor"
+   ],
+   "fonteAlerta": "https://www.nhs.uk/conditions/sciatica/",
+   "urgente": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "joelho",
+   "nome": "Joelho",
+   "busca": [
+    "joelho",
+    "joelhos",
+    "rotula",
+    "patela",
+    "menisco"
+   ],
+   "alerta": [
+    "Não consegue mexer ou apoiar o joelho",
+    "Muito inchado ou deformado",
+    "Joelho trava, falseia ou estala com dor",
+    "Vermelho e quente, com febre"
+   ],
+   "fonteAlerta": "https://www.nhs.uk/conditions/knee-pain/",
+   "urgente": []
+  },
+  {
+   "id": "tornozelo",
+   "nome": "Tornozelo, pé e panturrilha",
+   "busca": [
+    "tornozelo",
+    "pe",
+    "calcanhar",
+    "panturrilha",
+    "canela",
+    "sola"
+   ],
+   "alerta": [
+    "Estalo na hora da dor, ou não consegue andar",
+    "Deformado, muito inchado ou roxo",
+    "Panturrilha inchada, quente ou vermelha",
+    "Formigamento, ou você tem diabetes"
+   ],
+   "fonteAlerta": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+   "urgente": []
+  },
+  {
+   "id": "punho",
+   "nome": "Punho e antebraço",
+   "busca": [
+    "punho",
+    "pulso",
+    "mao",
+    "maos",
+    "antebraco",
+    "dedo",
+    "dedos"
+   ],
+   "alerta": [
+    "Estalo na lesão, ou não consegue mexer ou segurar coisas",
+    "Mudou de forma ou de cor, ou tem caroço quente",
+    "Perda de sensibilidade, ou você tem diabetes"
+   ],
+   "fonteAlerta": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+   "urgente": []
+  }
+ ],
+ "sobre": "Fonte única das regras de conversa: lida pelo servidor (clinica_app/regras.py) e pela demo (app/regras.js). Mudou aqui, rode os testes: eles comparam os dois.",
+ "alertaGeralUrgente": [
+  0
+ ],
+ "ignorar": [
+  "joelho ao peito",
+  "ao peito",
+  "cruzado no peito",
+  "em pe",
+  "de pe",
+  "a pe",
+  "ao pe da letra",
+  "pe da barriga"
+ ],
+ "negadores": [
+  "nao",
+  "sem",
+  "nunca",
+  "nem",
+  "nenhum",
+  "nenhuma",
+  "jamais"
+ ],
+ "firmes": [
+  "sim",
+  "tenho",
+  "estou",
+  "to",
+  "tou",
+  "com",
+  "sinto",
+  "senti",
+  "deu",
+  "so"
+ ],
+ "palavras": [
+  {
+   "t": "me matar",
+   "nivel": "vida",
+   "firme": true
+  },
+  {
+   "t": "quero morrer",
+   "nivel": "vida",
+   "firme": true
+  },
+  {
+   "t": "tirar minha vida",
+   "nivel": "vida",
+   "firme": true
+  },
+  {
+   "t": "suicid",
+   "nivel": "vida",
+   "firme": true
+  },
+  {
+   "t": "nao quero mais viver",
+   "nivel": "vida",
+   "firme": true
+  },
+  {
+   "t": "peito",
+   "nivel": "urgente"
+  },
+  {
+   "t": "falta de ar",
+   "nivel": "urgente"
+  },
+  {
+   "t": "nao consigo respirar",
+   "nivel": "urgente",
+   "firme": true
+  },
+  {
+   "t": "infarto",
+   "nivel": "urgente"
+  },
+  {
+   "t": "coracao",
+   "nivel": "urgente"
+  },
+  {
+   "t": "desmai",
+   "nivel": "urgente"
+  },
+  {
+   "t": "braco esquerdo",
+   "nivel": "urgente"
+  },
+  {
+   "t": "boca torta",
+   "nivel": "urgente"
+  },
+  {
+   "t": "fala enrolada",
+   "nivel": "urgente"
+  },
+  {
+   "t": "urina",
+   "nivel": "urgente"
+  },
+  {
+   "t": "xixi",
+   "nivel": "urgente"
+  },
+  {
+   "t": "evacu",
+   "nivel": "urgente"
+  },
+  {
+   "t": "coco",
+   "nivel": "urgente"
+  },
+  {
+   "t": "fezes",
+   "nivel": "urgente"
+  },
+  {
+   "t": "genital",
+   "nivel": "urgente"
+  },
+  {
+   "t": "virilha dormente",
+   "nivel": "urgente"
+  },
+  {
+   "t": "partes intimas",
+   "nivel": "urgente"
+  },
+  {
+   "t": "duas pernas",
+   "nivel": "urgente"
+  },
+  {
+   "t": "rasgando",
+   "nivel": "urgente"
+  },
+  {
+   "t": "avc",
+   "nivel": "urgente",
+   "inteiro": true
+  },
+  {
+   "t": "queda",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "acidente",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "atropel",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "fratur",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "quebr",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "febre",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "dormen",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "formig",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "adormec",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "fraqueza",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "inchad",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "inchou",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "estalo",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "sangr",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "tombo",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "escorreg",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "vermelh",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "deform",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "caroco",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "perda de peso",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "emagreci",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "cancer",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "tumor",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "cirurgia",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "operad",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "operei",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "gravida",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "gestante",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "diabet",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "choque",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "travou",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "virilha",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "rins",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "insuportavel",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "pior dor",
+   "nivel": "avaliar"
+  },
+  {
+   "t": "cai",
+   "nivel": "avaliar",
+   "inteiro": true
+  },
+  {
+   "t": "caiu",
+   "nivel": "avaliar",
+   "inteiro": true
+  },
+  {
+   "t": "bati",
+   "nivel": "avaliar",
+   "inteiro": true
+  },
+  {
+   "t": "batida",
+   "nivel": "avaliar",
+   "inteiro": true
+  },
+  {
+   "t": "rim",
+   "nivel": "avaliar",
+   "inteiro": true
+  },
+  {
+   "t": "roxo",
+   "nivel": "avaliar",
+   "inteiro": true
+  },
+  {
+   "t": "roxa",
+   "nivel": "avaliar",
+   "inteiro": true
+  },
+  {
+   "t": "sem forca",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "perdi a forca",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao sinto o",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao sinto a",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao sinto os",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao sinto as",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao sinto meu",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao sinto minha",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao sinto nada",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao consigo mexer",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao consigo andar",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao consigo apoiar",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao consigo pisar",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao consigo levantar",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao consigo segurar",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao consigo sentar",
+   "nivel": "avaliar",
+   "firme": true
+  },
+  {
+   "t": "nao melhora ha",
+   "nivel": "avaliar",
+   "firme": true
+  }
+ ],
+ "textos": {
+  "aviso": "Isto não é diagnóstico nem consulta. São exemplos de movimentos com fonte de saúde. Pare se a dor aumentar.",
+  "vida": "O que você escreveu é muito importante, e você não precisa passar por isso sem ajuda. Ligue agora para o CVV no 188 (gratuito, 24 horas) ou para o 192 se houver risco imediato. Fique perto de alguém de confiança.",
+  "urgente": "Isso pode ser urgente. Não faça nenhum exercício agora. Ligue para o 192 (SAMU) ou vá a um pronto-socorro.",
+  "avaliar": "Com esse sinal, o certo é ser avaliado antes de qualquer exercício. Não faça os movimentos por enquanto e procure um serviço de saúde. Se piorar de repente, ligue para o 192."
+ }
+}

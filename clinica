@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Onde Dói Clínica. ./clinica --help"""
+import argparse
+import getpass
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+
+def ler_env():
+    a = Path(__file__).resolve().parent / '.env'
+    for l in a.read_text(encoding='utf-8').splitlines() if a.is_file() else []:
+        k, s, v = l.partition('=')
+        if s and not l.lstrip().startswith('#'):
+            os.environ.setdefault(k.strip(), v.strip().strip('"\''))
+
+
+def main():
+    ler_env()
+    from clinica_app import base, biblioteca, canais, exemplo, gerar, regras, servidor
+    p = argparse.ArgumentParser(prog='./clinica', description='Conversa, biblioteca de exercícios e painel do fisioterapeuta.')
+    s = p.add_subparsers(dest='cmd', required=True)
+    a = s.add_parser('abrir', help='abre o site e o painel neste computador')
+    a.add_argument('--porta', type=int, default=8090)
+    a.add_argument('--host', default='127.0.0.1')
+    a = s.add_parser('senha', help='cria ou troca a senha do painel')
+    a.add_argument('--da-entrada', action='store_true', help='lê a senha da entrada padrão, sem perguntar')
+    s.add_parser('exemplo', help='preenche o painel com pessoas FICTÍCIAS para você conhecer')
+    s.add_parser('biblioteca', help='lista os exercícios e a situação de cada um')
+    a = s.add_parser('gerar', help='pede um exemplo novo à IA (vira rascunho)')
+    a.add_argument('pedido')
+    a.add_argument('--regiao', required=True, choices=list(regras.REGIOES))
+    a.add_argument('--motor', default='claude', choices=['claude', 'codex'])
+    a = s.add_parser('foto', help='cria a foto de um rascunho pelo Codex')
+    a.add_argument('id')
+    s.add_parser('email', help='lê uma vez os e-mails novos (só com o canal ligado)')
+    a = s.add_parser('backup', help='copia o banco para um arquivo')
+    a.add_argument('arquivo')
+    o = p.parse_args()
+    db = base.abrir()
+    try:
+        if o.cmd == 'abrir':
+            if not base.tem_senha(db) and os.environ.get('CLINICA_SENHA'):
+                with db:
+                    base.definir_senha(db, os.environ['CLINICA_SENHA'])
+            if not base.tem_senha(db):
+                raise base.Erro(400, 'Falta a senha do painel. Rode: ./clinica senha')
+            srv = servidor.criar(o.host, o.porta, https=os.environ.get('PUBLIC_URL', '').startswith('https://'))
+            print(f'Site:   http://localhost:{srv.server_port}/\nPainel: http://localhost:{srv.server_port}/painel\nCtrl+C para fechar.', flush=True)
+            try:
+                srv.serve_forever()
+            except KeyboardInterrupt:
+                pass
+        elif o.cmd == 'senha':
+            s1 = sys.stdin.readline().rstrip('\n') if o.da_entrada else getpass.getpass('Senha nova do painel (10 letras ou mais): ')
+            if not o.da_entrada and s1 != getpass.getpass('Repita: '):
+                raise base.Erro(400, 'As duas não são iguais.')
+            with db:
+                base.definir_senha(db, s1)
+            print('Senha guardada. Quem estava no painel precisa entrar de novo.')
+        elif o.cmd == 'exemplo':
+            with db:
+                print(exemplo.preencher(db))
+        elif o.cmd == 'biblioteca':
+            for e in biblioteca.todos():
+                print(f"{biblioteca.situacao(db, e):9} {e['regiao']:10} {e['id']:28} {e['nome']}" + ('' if biblioteca.fonte_ok(e) else '  [SEM FONTE]'))
+        elif o.cmd == 'gerar':
+            e = gerar.gerar(o.pedido, o.regiao, o.motor)
+            print(f"Rascunho guardado: {e['id']} ({e['nome']}). " + (f"Fonte: {e['fonte']['url']}" if biblioteca.fonte_ok(e) else 'SEM FONTE: não pode ser aprovado assim.') + '\nRevise no painel, em Biblioteca.')
+        elif o.cmd == 'foto':
+            print('Foto guardada em', gerar.foto(o.id), '\nConfira a postura no painel antes de aprovar.')
+        elif o.cmd == 'email':
+            print(canais.buscar_emails(db), 'mensagem(ns) tratada(s).')
+        elif o.cmd == 'backup':
+            import sqlite3
+            fd = os.open(o.arquivo, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+            os.close(fd)
+            c = sqlite3.connect(o.arquivo)
+            db.backup(c)
+            c.close()
+            print('Cópia feita. Ela tem dados de saúde: guarde protegida.')
+    except (base.Erro, FileExistsError) as e:
+        sys.exit('Não deu: ' + (e.texto if isinstance(e, base.Erro) else 'esse arquivo já existe.'))
+    finally:
+        db.close()
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,8 @@
+services:
+  clinica:
+    build: .
+    restart: unless-stopped
+    ports: ["127.0.0.1:8090:8090"]   # só neste computador; para fora, use um proxy com https
+    env_file: [{ path: .env, required: false }]
+    volumes: ["dados:/dados"]
+volumes: { dados: {} }
