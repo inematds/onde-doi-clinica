@@ -2,8 +2,6 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Onde Dói Clínica](guia/assets/banner-en.jpg)](https://inematds.github.io/onde-doi-clinica/guia/en/)
-
 ## What it is
 
 A chat website and a dashboard for physiotherapists to follow up with people in pain between one session and the next. The person
@@ -13,7 +11,6 @@ shows pain over the days, the alerts, the question queue and the whole conversat
 
 - **Demo (say where it hurts, see the examples, no sign-up):** https://inematds.github.io/onde-doi-clinica/app/
 - **Sample dashboard, with fictional people:** https://inematds.github.io/onde-doi-clinica/app/painel/
-- **Guide:** https://inematds.github.io/onde-doi-clinica/guia/en/
 - **Build from scratch:** [PLAYBOOK.en.md](PLAYBOOK.en.md) · **What is still missing:** [ROADMAP.en.md](ROADMAP.en.md) · **Where each exercise comes from:** [FONTES.md](FONTES.md) (in Portuguese)
 
 GitHub Pages only shows ready-made pages. Sign-up, saved conversations and the real dashboard run on your computer or server.
@@ -129,6 +126,15 @@ In the browser: `node tests/navegador.mjs` (requires Playwright) goes through th
 9. ⚙️ Keep a copy: `./clinica backup copia.db`.
 
 For those working on the code: changed a pose → `node desenho/gerar.js` and `node desenho/gif.js`; changed a rule or an example → `python3 ferramentas/exporta-exemplo.py`; then run the tests, commit and push (Pages publishes on its own).
+
+## Known issues (open)
+
+The review on 27/12/2026 rejected this version. **Do not use it with patients before these are fixed:**
+
+- "Dor 9, hoje fiz 2" ("Pain 9, did 2 today"): the system asks for the score again but does not hold the exercises; if the person asks for another one, it is sent.
+- "Não piorou ontem, mas hoje piorou" ("It didn't get worse yesterday, but it did today"): the first negation cancels the second part, the record is not paused and an exercise may be sent.
+- Email: with 50 rejected messages in the inbox, later ones are not read; and the "Já conferi" ("Checked") button also clears warnings that did not fit on the screen.
+- Email: the system checks the sender's domain, not the person, and was never tested with a real mailbox. The channel ships turned off.
 
 ## Limitations
 

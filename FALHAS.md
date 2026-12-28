@@ -2,6 +2,7 @@
 
 | data | o que quebrou | menor correção | prompt \| infra |
 |---|---|---|---|
+| 27/12/2026 | Guia reprovado foi ao ar por alguns minutos: `git reset origin/main` falhou (ref inexistente) e o push da mesma linha seguiu | Encadear reset, commit e push com `set -e` e conferir `git diff --stat` antes do push | prompt |
 | 27/12/2026 | "Piorou" mandava parar, mas a ficha seguia ativa e "outro exercício" enviava | Piora declarada pausa e gera alerta, como a dor alta | prompt |
 | 27/12/2026 | "Não, estou sem ar" passava como "não" na triagem; "não seguro mais o xixi" e "perna fraca" não davam alerta | O "não" só vale limpo (lista de palavras permitidas); palavras novas em `regras.json`, cada uma com teste | prompt |
 | 27/12/2026 | "A dor foi de 2 para 9" era lida como 2 | Só vale "de X para Y" ou "agora Y"; duas notas soltas → pergunta de novo | prompt |

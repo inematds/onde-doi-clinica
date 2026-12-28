@@ -2,8 +2,6 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Onde Dói Clínica](guia/assets/banner.jpg)](https://inematds.github.io/onde-doi-clinica/guia/)
-
 ## O que é
 
 Um site de conversa e um painel para o fisioterapeuta acompanhar quem está com dor entre uma sessão e outra. A pessoa
@@ -13,7 +11,6 @@ mostra a dor ao longo dos dias, os alertas, a fila de dúvidas e a conversa inte
 
 - **Demonstração (diga a dor, veja os exemplos, sem cadastro):** https://inematds.github.io/onde-doi-clinica/app/
 - **Painel de exemplo, com pessoas fictícias:** https://inematds.github.io/onde-doi-clinica/app/painel/
-- **Guia:** https://inematds.github.io/onde-doi-clinica/guia/
 - **Construir do zero:** [PLAYBOOK.md](PLAYBOOK.md) · **O que falta:** [ROADMAP.md](ROADMAP.md) · **De onde vem cada exercício:** [FONTES.md](FONTES.md)
 
 O GitHub Pages só mostra páginas prontas. Cadastro, conversa gravada e painel de verdade rodam no seu computador ou servidor.
@@ -129,6 +126,15 @@ No navegador: `node tests/navegador.mjs` (precisa do Playwright) faz o caminho i
 9. ⚙️ Guardar cópia: `./clinica backup copia.db`.
 
 Para quem mexe no código: mudou pose → `node desenho/gerar.js` e `node desenho/gif.js`; mudou regra ou exemplo → `python3 ferramentas/exporta-exemplo.py`; depois os testes, commit e push (o Pages publica sozinho).
+
+## Defeitos conhecidos (abertos)
+
+A revisão de 27/12/2026 reprovou esta versão. **Não use com paciente antes de corrigir:**
+
+- "Dor 9, hoje fiz 2": o sistema pergunta a dor de novo, mas não segura os exercícios; se a pessoa pedir "outro exercício", ele envia.
+- "Não piorou ontem, mas hoje piorou": a negação da primeira parte anula a segunda, a ficha não pausa e o exercício pode sair.
+- E-mail: com 50 mensagens recusadas na caixa, as seguintes não são lidas; e o botão "Já conferi" dá baixa também nos avisos que não couberam na tela.
+- E-mail: o sistema confere o domínio de quem manda, não a pessoa, e nunca foi testado com uma caixa real. O canal vem desligado.
 
 ## Limites
 

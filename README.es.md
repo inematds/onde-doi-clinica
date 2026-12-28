@@ -2,8 +2,6 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Onde Dói Clínica](guia/assets/banner-es.jpg)](https://inematds.github.io/onde-doi-clinica/guia/es/)
-
 ## Qué es
 
 Un sitio de conversación y un panel para que el fisioterapeuta acompañe a quien tiene dolor entre una sesión y otra. La persona
@@ -13,7 +11,6 @@ muestra el dolor a lo largo de los días, las alertas, la fila de dudas y la con
 
 - **Demostración (di dónde duele, mira los ejemplos, sin registro):** https://inematds.github.io/onde-doi-clinica/app/
 - **Panel de ejemplo, con personas ficticias:** https://inematds.github.io/onde-doi-clinica/app/painel/
-- **Guía:** https://inematds.github.io/onde-doi-clinica/guia/es/
 - **Construir desde cero:** [PLAYBOOK.es.md](PLAYBOOK.es.md) · **Lo que falta:** [ROADMAP.es.md](ROADMAP.es.md) · **De dónde viene cada ejercicio:** [FONTES.md](FONTES.md) (en portugués)
 
 GitHub Pages solo muestra páginas ya listas. El registro, la conversación guardada y el panel real funcionan en tu computadora o servidor.
@@ -129,6 +126,15 @@ En el navegador: `node tests/navegador.mjs` (necesita Playwright) hace el recorr
 9. ⚙️ Guardar una copia: `./clinica backup copia.db`.
 
 Para quien modifica el código: si cambió una pose → `node desenho/gerar.js` y `node desenho/gif.js`; si cambió una regla o un ejemplo → `python3 ferramentas/exporta-exemplo.py`; después las pruebas, commit y push (Pages publica solo).
+
+## Defectos conocidos (abiertos)
+
+La revisión del 27/12/2026 rechazó esta versión. **No la uses con pacientes antes de corregirlos:**
+
+- "Dor 9, hoje fiz 2" ("Dolor 9, hoy hice 2"): el sistema vuelve a preguntar el dolor, pero no retiene los ejercicios; si la persona pide otro, lo envía.
+- "Não piorou ontem, mas hoje piorou" ("Ayer no empeoró, pero hoy sí"): la primera negación anula la segunda parte, la ficha no se pausa y puede salir un ejercicio.
+- Correo: con 50 mensajes rechazados en el buzón, los siguientes no se leen; y el botón "Já conferi" ("Ya lo revisé") también cierra avisos que no cabían en la pantalla.
+- Correo: el sistema verifica el dominio de quien envía, no a la persona, y nunca se probó con un buzón real. El canal viene apagado.
 
 ## Límites
 
